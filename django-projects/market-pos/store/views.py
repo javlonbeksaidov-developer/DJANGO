@@ -55,6 +55,16 @@ class ProductsPage(LoginRequiredMixin, UserPassesTestMixin, ListView):
             messages.error(request, "Something went bad !")
             return redirect("store:products")
 
+        if "product_delete" in request.POST:
+            product = Products.objects.get(id=request.POST.get("product"))
+            product.delete()
+            messages.success(request, "Product is deleted !")
+            return redirect("store:products")
+
+        if "product_edit" in request.POST:
+            product = Products.objects.get(id=request.POST.get("product"))
+            pass
+
     def test_func(self):
         return self.request.user.is_superuser
 
