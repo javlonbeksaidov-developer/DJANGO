@@ -63,7 +63,18 @@ class ProductsPage(LoginRequiredMixin, UserPassesTestMixin, ListView):
 
         if "product_edit" in request.POST:
             product = Products.objects.get(id=request.POST.get("product"))
-            pass
+
+            product.barcode = request.POST.get("barcode")
+            product.name = request.POST.get("name")
+            product.sell_price = request.POST.get("sell_price")
+            product.original_price = request.POST.get("original_price")
+            product.store_amount = request.POST.get("store_amount")
+            product.category_id = request.POST.get("category")
+
+            product.save()
+
+            messages.success(request, "Product successfully updated!")
+            return redirect("store:products")
 
     def test_func(self):
         return self.request.user.is_superuser
