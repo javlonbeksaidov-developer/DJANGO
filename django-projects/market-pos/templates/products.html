@@ -1,27 +1,29 @@
-{% extends 'base.html' %}
-{% load static %}
-{% block content %}
+{% extends "base.html" %}
 
+{% block content %}
 <div class="main">
     <div class="tb">
         <h1>Products</h1><span style="color:var(--mu)"><span id="tbname">Aziza K.</span> · <span class="tag"
                 id="rolebadge">Cashier</span></span>
     </div>
-
     <main class="page">
         <div class="bar" style="margin-bottom:12px">
             <form class="bar" action="#products" method="get"><input type="search" name="q"
                     placeholder="Search products" style="width:260px"><select name="cat">
                     <option>All categories</option>
-                    <option>Bakery</option>
-                    <option>Dairy</option>
-                    <option>Produce</option>
-                    <option>Grocery</option>
-                    <option>Household</option>
+                    {% for category in categories %}
+                    <option>{{ category.name }}</option>
+                    {% endfor %}
                 </select><button class="sec">Filter</button></form><button data-open="m-add" style="margin-left:auto">+
-                Add
-                product</button>
+                Add product</button>
         </div>
+
+        {% if messages %}
+        {% for msg in messages %}
+        <p style="width:100%;color:yellow;text-align:center;">{{ msg }}</p>
+        {% endfor %}
+        {% endif %}
+
         <div class="card">
             <table>
                 <thead>
@@ -37,113 +39,119 @@
                     </tr>
                 </thead>
                 <tbody>
+                    {% for pr in products %}
                     <tr>
-                        <td>1001</td>
-                        <td>White bread</td>
-                        <td>Bakery</td>
-                        <td class="n">$0.90</td>
-                        <td class="n">$0.55</td>
-                        <td class="n">48</td>
-                        <td>—</td>
-                        <td class="n"><button class="sec sm" data-open="m-edit">Edit</button> <button class="sec sm"
-                                data-open="m-disc">Discount</button> <button class="dg sm"
-                                data-open="m-del">Delete</button>
+                        <td>{{ pr.barcode }}</td>
+                        <td>{{ pr.name }}</td>
+                        <td>{{ pr.category.name }}</td>
+                        <td class="n">{{ pr.sell_price }} sum</td>
+                        <td class="n">{{ pr.original_price }} sum</td>
+                        <td class="n">
+                            <span
+                                class="tag {% if pr.store_amount == 0  %}r{% elif pr.store_amount < 10 %}y{% else %}{%endif%}">{{ pr.store_amount }}
+                            </span>
+                        </td>
+
+                        {% if pr.get_discount %}
+                        <td>
+                            <span class="tag">- {{pr.get_discount.value}} · to {{ pr.get_discount.end_time}}</span>
+                        </td>
+                        {% else %}
+                        <td>
+                            —
+                        </td>
+                        {% endif %}
+
+                        <td class="n">
+                            <button class="sec sm" data-open="m-edit">Edit</button>
+                            <button class="sec sm" data-open="m-disc-{{ pr.id }}">Discount</button>
+                            <button class="dg sm" data-open="m-del">Delete</button>
                         </td>
                     </tr>
-                    <tr>
-                        <td>1002</td>
-                        <td>Milk 1L</td>
-                        <td>Dairy</td>
-                        <td class="n">$1.50</td>
-                        <td class="n">$0.95</td>
-                        <td class="n">32</td>
-                        <td><span class="tag">−20% · to 30 Nov</span></td>
-                        <td class="n"><button class="sec sm" data-open="m-edit">Edit</button> <button class="sec sm"
-                                data-open="m-disc">Discount</button> <button class="dg sm"
-                                data-open="m-del">Delete</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>1003</td>
-                        <td>Red apples (kg)</td>
-                        <td>Produce</td>
-                        <td class="n">$2.40</td>
-                        <td class="n">$1.60</td>
-                        <td class="n">18</td>
-                        <td>—</td>
-                        <td class="n"><button class="sec sm" data-open="m-edit">Edit</button> <button class="sec sm"
-                                data-open="m-disc">Discount</button> <button class="dg sm"
-                                data-open="m-del">Delete</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>1004</td>
-                        <td>Eggs ×10</td>
-                        <td>Dairy</td>
-                        <td class="n">$2.10</td>
-                        <td class="n">$1.50</td>
-                        <td class="n"><span class="tag y">9</span></td>
-                        <td>—</td>
-                        <td class="n"><button class="sec sm" data-open="m-edit">Edit</button> <button class="sec sm"
-                                data-open="m-disc">Discount</button> <button class="dg sm"
-                                data-open="m-del">Delete</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>1005</td>
-                        <td>Rice 1kg</td>
-                        <td>Grocery</td>
-                        <td class="n">$2.00</td>
-                        <td class="n">$1.30</td>
-                        <td class="n">60</td>
-                        <td><span class="tag">−10% · to 20 Nov</span></td>
-                        <td class="n"><button class="sec sm" data-open="m-edit">Edit</button> <button class="sec sm"
-                                data-open="m-disc">Discount</button> <button class="dg sm"
-                                data-open="m-del">Delete</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>1008</td>
-                        <td>Chocolate bar</td>
-                        <td>Grocery</td>
-                        <td class="n">$1.10</td>
-                        <td class="n">$0.70</td>
-                        <td class="n"><span class="tag r">0</span></td>
-                        <td>—</td>
-                        <td class="n"><button class="sec sm" data-open="m-edit">Edit</button> <button class="sec sm"
-                                data-open="m-disc">Discount</button> <button class="dg sm"
-                                data-open="m-del">Delete</button>
-                        </td>
-                    </tr>
+                    <dialog id="m-disc-{{ pr.id }}">
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="product" value={{ pr.id }}>
+                            <div class="mh">Product discount — Milk 1L <button type="button" class="x"
+                                    data-close>✕</button>
+                            </div>
+                            <div class="mb">
+                                <div class="row">
+                                    <label>Type
+                                        {{ discount_form.type_discount }}
+                                    </label>
+                                    <label>Value
+                                        {{ discount_form.value }}
+                                    </label>
+                                </div>
+                                <div class="row">
+                                    <label>Starts
+                                        {{ discount_form.start_time }}
+
+                                    </label>
+                                    <label>Ends
+                                        {{ discount_form.end_time}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mf">
+                                <button name="remove" value="1" class="dg" style="margin-right:auto">Remove
+                                    discount</button>
+                                <button type="button" class="sec" data-close>Cancel</button>
+                                <button type="submit" name="discount_add">Apply</button>
+                            </div>
+                        </form>
+                    </dialog>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>
 
         <dialog id="m-add">
-            <form action="#products" method="post">
+            <form method="post">
+                {% csrf_token %}
+
                 <div class="mh">Add product <button type="button" class="x" data-close>✕</button></div>
                 <div class="mb">
-                    <label>Product name<input name="name" required></label>
-                    <div class="row"><label>SKU / barcode<input name="sku" required></label><label>Category<select
-                                name="cat">
-                                <option>Bakery</option>
-                                <option>Dairy</option>
-                                <option>Produce</option>
-                                <option>Grocery</option>
-                                <option>Household</option>
-                            </select></label></div>
-                    <div class="row"><label>Price ($)<input type="number" step="0.01" name="price"
-                                required></label><label>Cost
-                            ($)<input type="number" step="0.01" name="cost"></label></div>
-                    <div class="row"><label>Opening stock<input type="number" name="stock"
-                                value="0"></label><label>Unit<select name="unit">
-                                <option>piece</option>
-                                <option>kg</option>
-                                <option>litre</option>
-                            </select></label></div>
+                    <label>
+                        Product name
+                        {{ product_form.name }}
+                    </label>
+                    <div class="row">
+                        <label>
+                            SKU / barcode
+                            {{ product_form.barcode }}
+                        </label>
+                        <label>
+                            Category
+                            {{ product_form.category }}
+                        </label>
+                    </div>
+                    <div class="row">
+                        <label>
+                            Price ($)
+                            {{ product_form.sell_price }}
+                        </label>
+                        <label>
+                            Cost ($)
+                            {{ product_form.original_price }}
+                        </label>
+                    </div>
+                    <div class="row">
+                        <label>
+                            Opening stock
+                            {{ product_form.store_amount }}
+                        </label>
+                        <label>
+                            Unit
+                            {{ product_form.unit }}
+                        </label>
+                    </div>
                 </div>
-                <div class="mf"><button type="button" class="sec" data-close>Cancel</button><button>Save
-                        product</button></div>
+                <div class="mf">
+                    <button type="button" class="sec" data-close>Cancel</button>
+                    <button type="submit" name="product_add">Save product</button>
+                </div>
             </form>
         </dialog>
 
@@ -168,28 +176,6 @@
             </form>
         </dialog>
 
-        <dialog id="m-disc">
-            <form action="#products" method="post">
-                <div class="mh">Product discount — Milk 1L <button type="button" class="x" data-close>✕</button>
-                </div>
-                <div class="mb">
-                    <div class="row"><label>Type<select name="dtype">
-                                <option>Percent (%)</option>
-                                <option>Fixed amount ($)</option>
-                            </select></label><label>Value<input type="number" step="0.01" name="value"
-                                value="20"></label>
-                    </div>
-                    <div class="row"><label>Starts<input type="date" name="from"
-                                value="2026-11-01"></label><label>Ends<input type="date" name="to"
-                                value="2026-11-30"></label></div>
-                </div>
-                <div class="mf"><button name="remove" value="1" class="dg" style="margin-right:auto">Remove
-                        discount</button><button type="button" class="sec"
-                        data-close>Cancel</button><button>Apply</button>
-                </div>
-            </form>
-        </dialog>
-
         <dialog id="m-del">
             <form action="#products" method="post">
                 <div class="mh">Delete product? <button type="button" class="x" data-close>✕</button></div>
@@ -199,8 +185,7 @@
                         name="delete" value="1001">Delete</button></div>
             </form>
         </dialog>
+
     </main>
-
 </div>
-
 {% endblock content %}
