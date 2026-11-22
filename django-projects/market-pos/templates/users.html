@@ -32,6 +32,7 @@
                         <td>Today, 07:52</td>
                         <td></td>
                     </tr>
+
                     <tr>
                         <td>Aziza Karimova</td>
                         <td>aziza@marketpos.example</td>
@@ -39,23 +40,17 @@
                         <td><span class="tag">Active</span></td>
                         <td>Today, 08:00</td>
                         <td class="n">
-                            <form action="#users" method="post"><button class="sec sm" name="reset" value="2">Reset
-                                    password</button> <button class="dg sm" name="disable" value="2">Disable</button>
+                            <form action="#users" method="post">
+                                <button class="sec sm" name="reset" value="2">
+                                    Reset password
+                                </button> 
+                                <button class="dg sm" name="disable" value="2">
+                                    Disable
+                                </button>
                             </form>
                         </td>
                     </tr>
-                    <tr>
-                        <td>Dilnoza Rahimova</td>
-                        <td>dilnoza@marketpos.example</td>
-                        <td>Cashier</td>
-                        <td><span class="tag">Active</span></td>
-                        <td>Yesterday</td>
-                        <td class="n">
-                            <form action="#users" method="post"><button class="sec sm" name="reset" value="3">Reset
-                                    password</button> <button class="dg sm" name="disable" value="3">Disable</button>
-                            </form>
-                        </td>
-                    </tr>
+
                     <tr>
                         <td>Madina Yusupova</td>
                         <td>madina@marketpos.example</td>
@@ -71,20 +66,50 @@
             </table>
         </div>
         <dialog id="m-user">
-            <form action="#users" method="post">
-                <div class="mh">Add user <button type="button" class="x" data-close>✕</button></div>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mh">
+                    Add user 
+                    <button type="button" class="x" data-close>
+                        ✕
+                    </button>
+                </div>
                 <div class="mb">
-                    <div class="row"><label>First name<input name="first" required></label><label>Last
-                            name<input name="last" required></label></div>
-                    <label>Email<input type="email" name="email" required></label>
-                    <div class="row"><label>Role<select name="role">
+                    <div class="row">
+                        <label>
+                            First name
+                            <input name="first" required>
+                        </label>
+                        <label>Last name
+                            <input name="last" required>
+                        </label>
+                    </div>
+                    <label>
+                        Email
+                        <input type="email" name="email" required>
+                    </label>
+                    <div class="row">
+                        <label>
+                            Role
+                            <select name="role">
                                 <option>Cashier</option>
                                 <option>Admin</option>
-                            </select></label><label>Temporary password<input type="password" name="pw" required></label>
+                            </select>
+                        </label>
+                        <label>
+                            Temporary password
+                            <input type="password" name="pw" required>
+                        </label>
                     </div>
                 </div>
-                <div class="mf"><button type="button" class="sec" data-close>Cancel</button><button>Create
-                        user</button></div>
+                <div class="mf">
+                    <button type="button" class="sec" data-close>
+                        Cancel
+                    </button>
+                    <button type="submit" name="create_user">
+                        Create user
+                    </button>
+                </div>
             </form>
         </dialog>
     </main>

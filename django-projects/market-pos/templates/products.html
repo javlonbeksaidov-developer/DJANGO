@@ -8,14 +8,21 @@
     </div>
     <main class="page">
         <div class="bar" style="margin-bottom:12px">
-            <form class="bar" action="#products" method="get"><input type="search" name="q"
-                    placeholder="Search products" style="width:260px"><select name="cat">
-                    <option>All categories</option>
-                    {% for category in categories %}
-                    <option>{{ category.name }}</option>
-                    {% endfor %}
-                </select><button class="sec">Filter</button></form><button data-open="m-add" style="margin-left:auto">+
-                Add product</button>
+            <form class="bar" action="#products" method="get">
+                <input type="search" name="q" placeholder="Search products" style="width:260px">
+                    <select name="cat">
+                        <option>All categories</option>
+                        {% for category in categories %}
+                        <option>{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                <button class="sec">
+                    Filter
+                </button>
+            </form>
+            <button data-open="m-add" style="margin-left:auto">
+                + Add product
+            </button>
         </div>
 
         {% if messages %}
@@ -63,9 +70,15 @@
                         {% endif %}
 
                         <td class="n">
-                            <button class="sec sm" data-open="m-edit-{{ pr.id }}">Edit</button>
-                            <button class="sec sm" data-open="m-disc-{{ pr.id }}">Discount</button>
-                            <button class="dg sm" data-open="m-del-{{ pr.id }}">Delete</button>
+                            <button class="sec sm" data-open="m-edit-{{ pr.id }}">
+                                Edit
+                            </button>
+                            <button class="sec sm" data-open="m-disc-{{ pr.id }}">
+                                Discount
+                            </button>
+                            <button class="dg sm" data-open="m-del-{{ pr.id }}">
+                                Delete
+                            </button>
                         </td>
                     </tr>
 
@@ -95,10 +108,15 @@
                                 </div>
                             </div>
                             <div class="mf">
-                                <button name="remove" value="1" class="dg" style="margin-right:auto">Remove
-                                    discount</button>
-                                <button type="button" class="sec" data-close>Cancel</button>
-                                <button type="submit" name="discount_add">Apply</button>
+                                <button name="remove" value="1" class="dg" style="margin-right:auto">
+                                    Remove discount
+                                </button>
+                                <button type="button" class="sec" data-close>
+                                    Cancel
+                                </button>
+                                <button type="submit" name="discount_add">
+                                    Apply
+                                </button>
                             </div>
                         </form>
                     </dialog>
@@ -189,7 +207,12 @@
         <form method="post">
             {% csrf_token %}
 
-            <div class="mh">Add product <button type="button" class="x" data-close>✕</button></div>
+            <div class="mh">
+                Add product 
+                <button type="button" class="x" data-close>
+                    ✕
+                </button>
+            </div>
             <div class="mb">
                 <label>
                     Product name
@@ -227,8 +250,12 @@
                 </div>
             </div>
             <div class="mf">
-                <button type="button" class="sec" data-close>Cancel</button>
-                <button type="submit" name="product_add">Save product</button>
+                <button type="button" class="sec" data-close>
+                    Cancel
+                </button>
+                <button type="submit" name="product_add">
+                    Save product
+                </button>
             </div>
         </form>
     </dialog>
