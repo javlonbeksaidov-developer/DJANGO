@@ -7,12 +7,17 @@
         <h1>Profile</h1>
         <span style="color:var(--mu)">
             <span id="tbname">
-                Aziza K.
+                {{request.user.first_name}}
             </span>
-            · 
+            {% if request.user.is_superuser %}
+            <span class="tag" id="rolebadge">
+                Admin
+            </span>
+            {% else %}
             <span class="tag" id="rolebadge">
                 Cashier
             </span>
+            {% endif %}
         </span>
     </div>
 
@@ -22,23 +27,23 @@
                 <div class="ch">Personal details</div>
                 <div class="cb">
                     <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">
-                        <div class="av">AK</div>
-                        <div><b>Aziza Karimova</b><br><span class="tag">Cashier</span></div>
+                        <div class="av">MF</div>
+                        <div><b>{{request.user.username}}</b><br><span class="tag">Cashier</span></div>
                     </div>
                     <div class="row">
                         <label>
                             First name
-                            <input name="first" value="Aziza">
+                            <input name="first" value="{{request.user.first_name}}">
                         </label>
                         <label>
                             Last name
-                            <input name="last" value="Karimova">
+                            <input name="last" value="{{request.user.last_name}}">
                         </label>
                     </div>
                     <div class="row">
                         <label>
                             Email
-                            <input type="email" name="email" value="aziza@marketpos.example">
+                            <input type="email" name="email" value="{{request.user.email}}">
                         </label>
                         <label>
                             Phone
@@ -72,7 +77,7 @@
                     </div>
                 </form>
                 <div class="card">
-                    <div class="ch">Today’s shift</div>
+                    <div class="ch">Today's shift</div>
                     <div class="cb">
                         <div class="tot"><span>Started</span><span>08:00</span></div>
                         <div class="tot"><span>Sales</span><span>41</span></div>
