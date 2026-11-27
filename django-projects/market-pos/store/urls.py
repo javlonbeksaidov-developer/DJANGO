@@ -1,11 +1,9 @@
 from django.urls import path
-
-from . import views
+from .views import StorePage
 
 app_name = "store"
 
 
 urlpatterns = [
-    path("", views.StorePage.as_view(), name="store"),
-    path("products/", views.ProductsPage.as_view(), name="products")
+    path("", StorePage.as_view(), name="store_page")
 ]

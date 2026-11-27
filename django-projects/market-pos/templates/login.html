@@ -21,8 +21,7 @@
             <div class="logo"><i>M</i>MarketPOS</div>
             <div>
                 <h2>Fast, simple checkout for your market.</h2>
-                <p>Sign in to open your register, process sales and returns, and manage your store.
-                </p>
+                <p>Sign in to open your register, process sales and returns, and manage your store.</p>
                 <ul>
                     <li>✓ Barcode-ready sales screen</li>
                     <li>✓ Returns and refunds in seconds</li>
@@ -32,16 +31,12 @@
             <small style="opacity:.7">Chilonzor Market · Register 2</small>
         </div>
         <div class="lform">
-            <div class="theme" style="position:absolute;top:20px;right:24px">
-                <span>Dark mode</span>
-                <button type="button" class="tsw" role="switch" aria-checked="false" aria-label="Dark mode">
-                </button>
-            </div>
+            <div class="theme" style="position:absolute;top:20px;right:24px"><span>Dark mode</span><button type="button"
+                    class="tsw" role="switch" aria-checked="false" aria-label="Dark mode"></button></div>
             <form class="lf" method="post">
                 {% csrf_token %}
                 <h1>Welcome back</h1>
                 <p class="sub">Sign in to your account</p>
-
                 {% if messages %}
                     {% for msg in messages %}
                         <p class="sub" style="color:red;">{{ msg }}</p>
@@ -49,11 +44,11 @@
                 {% endif %}
 
                 {% if form.non_field_errors %}
-                <div class="alert alert-danger">
-                    {% for error in form.non_field_errors %}
-                        <p style="color:red;">{{ error }}</p>
-                    {% endfor %}
-                </div>
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            <p style="color:red;" >{{ error }}</p>
+                        {% endfor %}
+                    </div>
                 {% endif %}
 
                 <label>Username

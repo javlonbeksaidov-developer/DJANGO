@@ -1,264 +1,227 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="main">
-    <div class="tb">
-        <h1>Products</h1><span style="color:var(--mu)"><span id="tbname">Aziza K.</span> · <span class="tag"
-                id="rolebadge">Cashier</span></span>
-    </div>
-    <main class="page">
-        <div class="bar" style="margin-bottom:12px">
-            <form class="bar" action="#products" method="get">
-                <input type="search" name="q" placeholder="Search products" style="width:260px">
-                    <select name="cat">
-                        <option>All categories</option>
-                        {% for category in categories %}
-                        <option>{{ category.name }}</option>
-                        {% endfor %}
-                    </select>
-                <button class="sec">
-                    Filter
-                </button>
-            </form>
-            <button data-open="m-add" style="margin-left:auto">
-                + Add product
-            </button>
-        </div>
+        <div class="main">
+            <div class="tb">
+                <h1>Products</h1><span style="color:var(--mu)"><span id="tbname">Aziza K.</span> · <span class="tag"
+                        id="rolebadge">Cashier</span></span>
+            </div>
+            <main class="page">
+                <div class="bar" style="margin-bottom:12px">
+                    <form class="bar" method="get">
+                        <input type="search" name="barcode" placeholder="Search products" style="width:260px">
+                        <select name="cat">
+                            <option value="all_categories">All categories</option>
+                            {% for ctg in categories %}
+                                <option value="{{ctg.name}}">{{ ctg.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <button class="sec">Filter</button>
+                    </form>
+                    <button data-open="m-add" style="margin-left:auto">+ Add product</button>
+                </div>
 
-        {% if messages %}
-        {% for msg in messages %}
-        <p style="width:100%;color:yellow;text-align:center;">{{ msg }}</p>
-        {% endfor %}
-        {% endif %}
-
-        <div class="card">
-            <table>
-                <thead>
-                    <tr>
-                        <th>SKU</th>
-                        <th>Product</th>
-                        <th>Category</th>
-                        <th class="n">Price</th>
-                        <th class="n">Cost</th>
-                        <th class="n">Stock</th>
-                        <th>Discount</th>
-                        <th class="n">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for pr in products %}
-                    <tr>
-                        <td>{{ pr.barcode }}</td>
-                        <td>{{ pr.name }}</td>
-                        <td>{{ pr.category.name }}</td>
-                        <td class="n">{{ pr.sell_price }} sum</td>
-                        <td class="n">{{ pr.original_price }} sum</td>
-                        <td class="n">
-                            <span
-                                class="tag {% if pr.store_amount == 0  %}r{% elif pr.store_amount < 10 %}y{% else %}{%endif%}">{{ pr.store_amount }}
-                            </span>
-                        </td>
-
-                        {% if pr.get_discount %}
-                        <td>
-                            <span class="tag">- {{pr.get_discount.value}} · to {{ pr.get_discount.end_time}}</span>
-                        </td>
-                        {% else %}
-                        <td>
-                            —
-                        </td>
-                        {% endif %}
-
-                        <td class="n">
-                            <button class="sec sm" data-open="m-edit-{{ pr.id }}">
-                                Edit
-                            </button>
-                            <button class="sec sm" data-open="m-disc-{{ pr.id }}">
-                                Discount
-                            </button>
-                            <button class="dg sm" data-open="m-del-{{ pr.id }}">
-                                Delete
-                            </button>
-                        </td>
-                    </tr>
-
-                    <dialog id="m-disc-{{ pr.id }}">
-                        <form method="post">
-                            {% csrf_token %}
-                            <input type="hidden" name="product" value={{ pr.id }}>
-                            <div class="mh">Product discount — Milk 1L <button type="button" class="x"
-                                    data-close>✕</button>
-                            </div>
-                            <div class="mb">
-                                <div class="row">
-                                    <label>Type
-                                        {{ discount_form.type_discount }}
-                                    </label>
-                                    <label>Value
-                                        {{ discount_form.value }}
-                                    </label>
-                                </div>
-                                <div class="row">
-                                    <label>Starts
-                                        {{ discount_form.start_time }}
-                                    </label>
-                                    <label>Ends
-                                        {{ discount_form.end_time}}
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="mf">
-                                <button name="remove" value="1" class="dg" style="margin-right:auto">
-                                    Remove discount
-                                </button>
-                                <button type="button" class="sec" data-close>
-                                    Cancel
-                                </button>
-                                <button type="submit" name="discount_add">
-                                    Apply
-                                </button>
-                            </div>
-                        </form>
-                    </dialog>
-
-                    <dialog id="m-edit-{{ pr.id }}">
-                        <form method="post">
-                            {% csrf_token %}
-                            <input type="hidden" name="product" value={{ pr.id }}>
-                            <div class="mh">
-                                Edit product 
-                                <button type="button" class="x" data-close>
-                                    ✕
-                                </button>
-                            </div>
-                            <div class="mb">
-                                <label>
-                                    Product name
-                                    <input name="name" value="{{ pr.name }}">
-                                </label>
-                                <div class="row">
-                                    <label>SKU
-                                        <input name="barcode" value="{{ pr.barcode }}" readonly>
-                                    </label>
-                                    <label>Category
-                                        <select name="category">
-                                            {% for category in categories %}
-                                                <option value="{{ category.id }}"
-                                                    {% if pr.category_id == category.id %}selected{% endif %}>
-                                                    {{ category.name }}
-                                                </option>
-                                            {% endfor %}
-                                        </select>
-                                    </label>
-                                </div>
-                                <div class="row">
-                                    <label>Price ($)
-                                        <input type="number" step="0.01" name="sell_price" value="{{ pr.sell_price }}">
-                                    </label>
-                                    <label>Cost ($)
-                                        <input type="number" step="0.01" name="original_price" value="{{ pr.original_price }}">
-                                    </label>
-                                </div>
-                                <label>Stock adjustment
-                                    <input type="number" name="store_amount" value="{{ pr.store_amount }}">
-                                </label>
-                            </div>
-                            <div class="mf">
-                                <button type="button" class="sec" data-close>
-                                    Cancel
-                                </button>
-                                <button type="submit" name="product_edit">
-                                    Save changes
-                                </button>
-                            </div>
-                        </form>
-                    </dialog>
-
-                    <dialog id="m-del-{{ pr.id }}">
-                        <form method="post">
-                            {% csrf_token %}
-                            <input type="hidden" name="product" value={{ pr.id }}>
-                            <div class="mh">Delete product? 
-                                <button type="button" class="x" data-close>
-                                    ✕
-                                </button>
-                            </div>
-                            <div class="mb">
-                                This removes the product from the register. Past receipts are not affected.
-                            </div>
-                            <div class="mf">
-                                <button type="button" class="sec" data-close>
-                                    Cancel
-                                </button>
-                                <button type="submit" class="dg" name="product_delete" value="1001">
-                                    Delete
-                                </button>
-                            </div>
-                        </form>
-                    </dialog>
-
+                {% if messages %}
+                    {% for msg in messages %}
+                    <p style="width:100%;color:yellow;text-align:center;">{{ msg }}</p>
                     {% endfor %}
-                </tbody>
-            </table>
+                {% endif %}
+
+                <div class="card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th class="n">Price</th>
+                                <th class="n">Cost</th>
+                                <th class="n">Stock</th>
+                                <th>Discount</th>
+                                <th class="n">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% if products.count > 0 %}
+                            {% for pr in products  %}
+                            <tr>
+                                <td>{{ pr.barcode }}</td>
+                                <td>{{ pr.name }}</td>
+                                <td>{{ pr.category.name }}</td>
+                                <td class="n">{{ pr.sell_price }} sum</td>
+                                <td class="n">{{ pr.original_price }} sum</td>
+                                <td class="n"><span class="tag {% if pr.store_amount == 0  %} r{% elif pr.store_amount < 10 %}y{% else %}{%endif%}">{{ pr.store_amount }}</span></td>
+                                {% if pr.get_discount %}
+                                <td>
+                                    {% for discount in pr.get_discount %}
+                                    <span class="tag">- {{discount.value}}  · to {{ discount.end_time}}</span>
+                                    {% endfor %}
+                                </td>
+                                {% else %}
+                                <td>—</td>
+                                {% endif %}
+                                <td class="n">
+                                    <button class="sec sm" data-open="m-edit-{{ pr.id }}">Edit</button> 
+                                    <button class="sec sm" data-open="m-disc-{{ pr.id }}">Discount</button> 
+                                    <button class="dg sm"  data-open="m-del-{{ pr.id }}">Delete</button>
+                                </td>
+                            </tr>
+                            <dialog id="m-disc-{{ pr.id }}">
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="product" value={{ pr.id }}>
+                                    <div class="mh">Product discount — Milk 1L <button type="button" class="x" data-close>✕</button>
+                                    </div>
+                                    <div class="mb">
+                                        <div class="row">
+                                            <label>Type
+                                                {{ discount_form.type_discount }}
+                                            </label>
+                                            <label>Value
+                                                {{ discount_form.value }}
+                                            </label>
+                                        </div>
+                                        <div class="row">
+                                            <label>Starts
+                                                {{ discount_form.start_time }}
+                                                
+                                            </label>
+                                            <label>Ends
+                                                {{ discount_form.end_time}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="mf">
+                                        <button name="remove" value="1" class="dg" style="margin-right:auto">Remove discount</button>
+                                        <button type="button" class="sec" data-close>Cancel</button>
+                                        <button type="submit" name="discount_add">Apply</button>
+                                    </div>
+                                </form>
+                            </dialog>
+                            <dialog id="m-edit-{{ pr.id }}">
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="edit_product" value="{{ pr.id }}">
+                                    <div class="mh">Edit product <button type="button" class="x" data-close>✕</button></div>
+                                    <div class="mb">
+                                        <label>
+                                            Product name
+                                            <input name="product_name" value="{{ pr.name }}" required>
+                                        </label>
+                                        <div class="row">
+                                            <label>
+                                                SKU
+                                                <input name="sku" value="{{ pr.barcode }}" required>
+                                            </label>
+                                            
+                                            <label>
+                                                Category
+                                                <select name="cat">
+                                                    {% for ctg in categories %}
+                                                        <option {% if pr.category.name == ctg.name %}selected{% endif %}  value={{ ctg.id }}>{{ ctg.name }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </label>
+                                        </div>
+                                        <div class="row">
+                                            <label>
+                                                Price ($)
+                                                <input type="number" step="0.01" name="price" value="{{ pr.sell_price }}">
+                                            </label>
+                                            <label>
+                                                Cost ($)
+                                                <input type="number" step="0.01" name="cost" value="{{ pr.original_price }}">
+                                            </label>
+                                        </div>
+                                        <label>
+                                            Stock adjustment
+                                            <input type="number" name="stock" value="{{ pr.store_amount }}">
+                                        </label>
+                                    </div>
+                                    <div class="mf">
+                                        <button type="button" class="sec" data-close>Cancel</button>
+                                        <button type="submit" name="product_update">Save changes</button>
+                                    </div>
+                                </form>
+                            </dialog>
+
+                            <dialog id="m-del-{{ pr.id }}">
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <div class="mh">
+                                        Delete product? 
+                                        <button type="button" class="x" data-close>✕</button>
+                                    </div>
+
+                                    <div class="mb">
+                                        This removes the product from the register. Past receipts are not affected.
+                                    </div>
+
+                                    <div class="mf">
+                                        <button type="button" class="sec" data-close>Cancel</button>
+                                        <button class="dg" name="delete_product" value="{{ pr.id }}">Delete</button>
+                                    </div>
+                                </form>
+                            </dialog>
+
+                            {% endfor %}
+                        {% else %}
+                         <p style="width:100%;color:yellow;text-align:center;">Products does not exists !</p>
+                        {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <dialog id="m-add">
+                    <form method="post">
+                        {% csrf_token %}
+           
+                        <div class="mh">Add product <button type="button" class="x" data-close>✕</button></div>
+                        <div class="mb">
+                            <label>
+                                Product name
+                                {{ product_form.name }}
+                            </label>
+                            <div class="row">
+                                <label>
+                                    SKU / barcode
+                                    {{ product_form.barcode }}
+                                </label>
+                                    <label>
+                                        Category
+                                        {{ product_form.category }}
+                                    </label>
+                            </div>
+                            <div class="row">
+                                <label>
+                                    Price ($)
+                                    {{ product_form.sell_price }}
+                                </label>
+                                <label>
+                                    Cost ($)
+                                    {{ product_form.original_price }}
+                                </label>
+                            </div>
+                            <div class="row">
+                                <label>
+                                    Opening stock
+                                    {{ product_form.store_amount }}
+                                </label>
+                                <label>
+                                    Unit
+                                    {{ product_form.unit }}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mf">
+                            <button type="button" class="sec" data-close>Cancel</button>
+                            <button type="submit" name="product_add">Save product</button>
+                        </div>
+                    </form>
+                </dialog>
+
+               
+               
+            </main>
         </div>
-    </main>
-
-    <dialog id="m-add">
-        <form method="post">
-            {% csrf_token %}
-
-            <div class="mh">
-                Add product 
-                <button type="button" class="x" data-close>
-                    ✕
-                </button>
-            </div>
-            <div class="mb">
-                <label>
-                    Product name
-                    {{ product_form.name }}
-                </label>
-                <div class="row">
-                    <label>
-                        SKU / barcode
-                        {{ product_form.barcode }}
-                    </label>
-                    <label>
-                        Category
-                        {{ product_form.category }}
-                    </label>
-                </div>
-                <div class="row">
-                    <label>
-                        Price ($)
-                        {{ product_form.sell_price }}
-                    </label>
-                    <label>
-                        Cost ($)
-                        {{ product_form.original_price }}
-                    </label>
-                </div>
-                <div class="row">
-                    <label>
-                        Opening stock
-                        {{ product_form.store_amount }}
-                    </label>
-                    <label>
-                        Unit
-                        {{ product_form.unit }}
-                    </label>
-                </div>
-            </div>
-            <div class="mf">
-                <button type="button" class="sec" data-close>
-                    Cancel
-                </button>
-                <button type="submit" name="product_add">
-                    Save product
-                </button>
-            </div>
-        </form>
-    </dialog>
-
-</div>
 {% endblock content %}

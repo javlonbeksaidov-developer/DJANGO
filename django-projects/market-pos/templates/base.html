@@ -12,11 +12,9 @@
     <link rel="stylesheet" href="{% static 'css/forms.css' %}">
     <link rel="stylesheet" href="{% static 'css/modal.css' %}">
     <link rel="stylesheet" href="{% static 'css/theme-switch.css' %}">
-    <link rel="stylesheet" href="{% static 'css/reports.css' %}">
     <link rel="stylesheet" href="{% static 'css/sale.css' %}">
-    {% comment %}
-    <script src="{% static 'js/session.js' %}"></script>
-    {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/reports.css' %}">
+    {% comment %} <script src="{% static 'js/session.js' %}"></script> {% endcomment %}
     <script src="{% static 'js/theme.js' %}"></script>
 </head>
 
@@ -25,15 +23,15 @@
         <aside>
             <div class="logo"><i>M</i>MarketPOS</div>
             <h6>Register</h6>
-            <a href="{% url 'sale:sale' %}" aria-current="page">Sale <kbd>F1</kbd></a>
-            <a href="{% url 'sale:return' %}">Return<kbd>F3</kbd></a>
-            <a href="{% url 'accounts:profile' %}">Profile</a>
+            <a href="{% url 'sale:sale_page' %}" aria-current="page">Sale <kbd>F1</kbd></a>
+            <a href="return.html">Return<kbd>F3</kbd></a>
+            <a href="profile.html">Profile</a>
 
             {% if request.user.is_superuser %}
             <h6 class="">Administration</h6>
-            <a class="" href="{% url 'reports:reports' %}">Cashier reports</a>
-            <a class="" href="{% url 'store:products' %}">Products</a>
-            <a class="" href="{% url 'accounts:users' %}">Users</a>
+            <a class="" href="{% url 'reports:reports_page' %}">Cashier reports</a>
+            <a class="" href="{% url 'store:store_page' %}">Products</a>
+            <a class="" href="users.html">Users</a>
             {% endif %}
 
             <div class="side-foot">
@@ -47,8 +45,10 @@
             </div>
         </aside>
 
-        {% block content %} {% endblock content %}
 
+            {% block content %}     {% endblock content  %}
+
+  
         <footer><span><span class="dot"></span><b>Online</b></span><span>Chilonzor Market</span><span>Register
                 2</span><span style="margin-left:auto" id="clock"></span></footer>
     </div>
@@ -70,6 +70,7 @@
     </dialog>
     <script src="{% static 'js/modal.js' %}"></script>
     <script src="{% static 'js/shortcuts.js' %}"></script>
+    <script src="{% static 'js/password.js' %}"></script>
     <script src="{% static 'js/clock.js' %}"></script>
 </body>
 
