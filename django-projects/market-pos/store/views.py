@@ -1,12 +1,11 @@
-from django.shortcuts import render, redirect
-from django.urls import reverse_lazy
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.views.generic import TemplateView, ListView
+from django.shortcuts import redirect, render
+from django.urls import reverse_lazy
+from django.views.generic import ListView, TemplateView
 
-from .models import Products, Discount, Categories
-
-from .forms import ProductAddForm, DiscountAddForm
+from .forms import DiscountAddForm, ProductAddForm
+from .models import Categories, Discount, Products
 
 
 class StorePage(LoginRequiredMixin, UserPassesTestMixin,ListView):
@@ -43,7 +42,7 @@ class StorePage(LoginRequiredMixin, UserPassesTestMixin,ListView):
                 form = ProductAddForm()
                 
                 return redirect("store:store_page") 
-               
+
             messages.error(request, "There has been error during product creation !")
             return redirect("store:store_page")
         

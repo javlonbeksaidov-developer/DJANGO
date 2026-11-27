@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="{% static 'css/theme-switch.css' %}">
     <link rel="stylesheet" href="{% static 'css/sale.css' %}">
     <link rel="stylesheet" href="{% static 'css/reports.css' %}">
-    {% comment %} <script src="{% static 'js/session.js' %}"></script> {% endcomment %}
     <script src="{% static 'js/theme.js' %}"></script>
 </head>
 
@@ -45,10 +44,8 @@
             </div>
         </aside>
 
+        {% block content %} {% endblock content %}
 
-            {% block content %}     {% endblock content  %}
-
-  
         <footer><span><span class="dot"></span><b>Online</b></span><span>Chilonzor Market</span><span>Register
                 2</span><span style="margin-left:auto" id="clock"></span></footer>
     </div>

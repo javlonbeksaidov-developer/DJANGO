@@ -1,6 +1,6 @@
 from django.contrib import admin
-from .models import Categories, Products, Discount
 
+from .models import Categories, Discount, Products
 
 admin.site.register(Categories)
 admin.site.register(Products)

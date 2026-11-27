@@ -1,97 +1,98 @@
 {% extends "base.html" %}
 
 {% block content %}
-        <div class="main">
-            <div class="tb">
-                <h1>New sale</h1><span style="color:var(--mu)"><span id="tbname">Aziza K.</span> · <span class="tag"
-                        id="rolebadge">Cashier</span></span>
-            </div>
-            <main class="page page--sale">
-                <div class="pane">
-                    <form class="bar" method="get" style="margin-bottom:10px">
-                        <input type="search" id="q" name="barcode" placeholder="Search or scan barcode (F2)" onchange="this.form.requestSubmit()" style="flex:1">
-                    </form>
+<div class="main">
+    <div class="tb">
+        <h1>New sale</h1><span style="color:var(--mu)"><span id="tbname">Aziza K.</span> · <span class="tag"
+                id="rolebadge">Cashier</span></span>
+    </div>
+    <main class="page page--sale">
+        <div class="pane">
+            <form class="bar" method="get" style="margin-bottom:10px">
+                <input type="search" id="q" name="barcode" placeholder="Search or scan barcode (F2)"
+                    onchange="this.form.requestSubmit()" style="flex:1">
+            </form>
 
-                    <form class="cat" method="get">
-                        <label>
-                            <input type="submit" name="all_cat" value="">
-                            <span>All</span>
-                        </label>
-                        {% for ctg in categories %}
-                        <label>
-                            <input type="submit" name="cat_filter" value={{ ctg.id }}>
-                            <span>{{ ctg.name }}</span>
-                        </label>
-                        {% endfor %}
-                    </form>
+            <form class="cat" method="get">
+                <label>
+                    <input type="submit" name="all_cat" value="">
+                    <span>All</span>
+                </label>
+                {% for ctg in categories %}
+                <label>
+                    <input type="submit" name="cat_filter" value={{ ctg.id }}>
+                    <span>{{ ctg.name }}</span>
+                </label>
+                {% endfor %}
+            </form>
 
-                    {% if messages %}
-                        {% for msg in messages %}
-                            <p style="width:100%;color:yellow;text-align:center;">{{ msg }}</p>
-                        {% endfor %}
-                    {% endif %}
+            {% if messages %}
+            {% for msg in messages %}
+            <p style="width:100%;color:yellow;text-align:center;">{{ msg }}</p>
+            {% endfor %}
+            {% endif %}
 
-                    <div class="prods">
-                       {% if products.count > 0 %}
-                             {% for product in products %}
-                                <form class="prod" method="post">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="barcode" value="{{ product.barcode }}">
-                                    <input type="hidden" name="check" value="{{ open_check.id }}">
-                                    <b>{{ product.name }}</b>
-                                    {% if prduct.store_amount == 0 %}
-                                        <small>{{ product.barcode}} · <span class="tag r">Out of stock</span></small>
-                                    {% elif product.store_amount < 10 %}
-                                <small>{{ product.barcode}} · <span class="tag y">{{ product.store_amount }}</span> in stock</small>
-                                    {% else %}
-                                <small>{{ product.barcode}} · {{ product.store_amount }} in stock</small>
-                                    {% endif %}
-                                    <span class="pr">{{ product.sell_price }} so'm</span>
-                                    <button type="submit" name="add_to_check">Add</button>
-                                </form>
-                            {% endfor %}
+            <div class="prods">
+                {% if products.count > 0 %}
+                {% for product in products %}
+                <form class="prod" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="barcode" value="{{ product.barcode }}">
+                    <input type="hidden" name="check" value="{{ open_check.id }}">
+                    <b>{{ product.name }}</b>
+                    {% if prduct.store_amount == 0 %}
+                    <small>{{ product.barcode}} · <span class="tag r">Out of stock</span></small>
+                    {% elif product.store_amount < 10 %} <small>{{ product.barcode}} · <span class="tag y">{{
+                            product.store_amount }}</span> in stock</small>
                         {% else %}
-                            <p style="width:100%;color:yellow;text-align:center;">Mahuslot topilmadi !</p>
+                        <small>{{ product.barcode}} · {{ product.store_amount }} in stock</small>
                         {% endif %}
+                        <span class="pr">{{ product.sell_price }} so'm</span>
+                        <button type="submit" name="add_to_check">Add</button>
+                </form>
+                {% endfor %}
+                {% else %}
+                <p style="width:100%;color:yellow;text-align:center;">Mahuslot topilmadi !</p>
+                {% endif %}
 
-                    </div>
-                </div>
-
-                <div class="card pane">
-                    <div class="ch">Receipt #{{ open_check.id }} 
-                        <form action="#sale" method="post">
-                            <button class="dg sm" name="action" value="clear">Clear</button>
-                        </form>
-                    </div>
-                    <ul class="lines">
-                        {% for item in open_check.check_items.all %}
-                        <li>
-                            <div>
-                                {{ item.product.name }}
-                                <small>{{ item.product.sell_price }}  
-                                    {% if item.discount_sum > 0 %}
-                                     · -{{ item.discount_sum}}%
-                                    {% endif %}
-                                    </small>
-                            </div>
-                            <form class="qty" action="#sale" method="post">
-                                <button class="sec sm" name="dec"value="1002">−</button>
-                                {{ item.amount }}
-                                <button class="sec sm" name="inc" value="1002">+</button>
-                            </form>
-                            <b>{{ item.total }} so'm</b>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                    <div class="tots">
-                        <div class="tot"><span>Subtotal</span><span>{{ open_check.overall }}</span></div>
-                        <div class="tot"><span>Discounts</span><span>−{{ open_check.discount }}</span></div>
-                        <div class="tot b"><span>Total</span><span>{{ open_check.to_pay }}</span></div>
-                        <button class="sale-charge" data-open="m-pay"
-                            style="width:100%;padding:11px;margin-top:10px;font-size:15px">Charge {{ open_check.to_pay }}
-                            <small>(F9)</small></button>
-                    </div>
-                </div>
-            </main>
+            </div>
         </div>
+
+        <div class="card pane">
+            <div class="ch">Receipt #{{ open_check.id }}
+                <form action="#sale" method="post">
+                    <button class="dg sm" name="action" value="clear">Clear</button>
+                </form>
+            </div>
+            <ul class="lines">
+                {% for item in open_check.check_items.all %}
+                <li>
+                    <div>
+                        {{ item.product.name }}
+                        <small>{{ item.product.sell_price }}
+                            {% if item.discount_sum > 0 %}
+                            · -{{ item.discount_sum}}%
+                            {% endif %}
+                        </small>
+                    </div>
+                    <form class="qty" action="#sale" method="post">
+                        <button class="sec sm" name="dec" value="1002">−</button>
+                        {{ item.amount }}
+                        <button class="sec sm" name="inc" value="1002">+</button>
+                    </form>
+                    <b>{{ item.total }} so'm</b>
+                </li>
+                {% endfor %}
+            </ul>
+            <div class="tots">
+                <div class="tot"><span>Subtotal</span><span>{{ open_check.overall }}</span></div>
+                <div class="tot"><span>Discounts</span><span>−{{ open_check.discount }}</span></div>
+                <div class="tot b"><span>Total</span><span>{{ open_check.to_pay }}</span></div>
+                <button class="sale-charge" data-open="m-pay"
+                    style="width:100%;padding:11px;margin-top:10px;font-size:15px">Charge {{ open_check.to_pay }}
+                    <small>(F9)</small></button>
+            </div>
+        </div>
+    </main>
+</div>
 {% endblock content %}
