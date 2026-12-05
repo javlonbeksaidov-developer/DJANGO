@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Kirish — MediCore Dorixona</title>
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/css/medicore.css">
+</head>
+
+<body class="login-bg">
+    <div class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+        <!-- Django: <form method="post"> {% csrf_token %} -->
+        <form class="card shadow-lg border-0 border-top border-4 border-warning" style="width:380px;max-width:100%"
+            action="dashboard.html">
+            <div class="card-body p-4">
+                <h2 class="h4 text-primary">MediCore Dorixona</h2>
+                <p class="text-body-secondary">Tizimga kirish</p>
+                <div class="mb-3"><label class="form-label">Email</label><input class="form-control" type="email"
+                        name="email" value="admin@medicore.uz"></div>
+                <div class="mb-3"><label class="form-label">Parol</label><input class="form-control" type="password"
+                        name="password" value="admin123"></div>
+                <button class="btn btn-primary w-100">Kirish</button>
+                <div class="text-center mt-2"><a href="pos.html">Kassir sifatida kirish</a></div>
+                <p class="small text-body-secondary mt-3 mb-0">Ro'yxatdan o'tish yo'q — kassirni admin
+                    yaratadi.<br>Demo: admin@medicore.uz / admin123 · cashier@medicore.uz / cashier123</p>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

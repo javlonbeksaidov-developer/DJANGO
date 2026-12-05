@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Django: {% load static %} -->
+<title>Sozlamalar — MediCore Dorixona</title>
+<link rel="stylesheet" href="static/css/bootstrap.min.css">
+<link rel="stylesheet" href="static/css/medicore.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="d-none">
+<div class="app">
+
+<!-- ===== SIDEBAR  (Django: {% include "partials/sidebar.html" %}) ===== -->
+<aside class="sidebar d-flex flex-column p-3">
+  <div class="brand mb-3 px-2">MediCore</div>
+  <ul class="nav nav-pills flex-column gap-1"><li class="nav-item"><a class="nav-link" href="dashboard.html">Bosh sahifa</a></li><li class="nav-item"><a class="nav-link" href="pos.html">Sotuv (kassa)</a></li><li class="nav-item"><a class="nav-link" href="medicines.html">Dorilar</a></li><li class="nav-item"><a class="nav-link" href="categories.html">Kategoriyalar</a></li><li class="nav-item"><a class="nav-link" href="inventory.html">Ombor</a></li><li class="nav-item"><a class="nav-link" href="moves.html">Harakatlar</a></li><li class="nav-item"><a class="nav-link" href="suppliers.html">Ta'minotchilar</a></li><li class="nav-item"><a class="nav-link" href="sales.html">Sotuvlar</a></li><li class="nav-item"><a class="nav-link" href="returns.html">Qaytarishlar</a></li><li class="nav-item"><a class="nav-link" href="customers.html">Mijozlar</a></li><li class="nav-item"><a class="nav-link" href="expenses.html">Xarajatlar</a></li><li class="nav-item"><a class="nav-link" href="reports.html">Hisobotlar</a></li><li class="nav-item"><a class="nav-link" href="employees.html">Xodimlar</a></li><li class="nav-item"><a class="nav-link" href="audit.html">Jurnal</a></li><li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li><li class="nav-item"><a class="nav-link active" href="settings.html">Sozlamalar</a></li></ul>
+</aside>
+
+<div class="content">
+<!-- ===== TOPBAR  (Django: {% include "partials/topbar.html" %}) ===== -->
+<header class="navbar bg-white border-bottom px-3 px-lg-4 py-2">
+  <div class="d-flex align-items-center gap-2">
+    <label for="nav-toggle" class="btn btn-outline-primary btn-sm d-lg-none">☰</label>
+    <h1 class="h5 mb-0 text-primary">Sozlamalar</h1>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <a class="text-decoration-none" href="profile.html">Aziza Karimova</a>
+    <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Admin</span>
+    <a class="btn btn-outline-primary btn-sm" href="login.html">Chiqish</a>
+  </div>
+</header>
+
+<main class="p-3 p-lg-4">
+<!-- ▼▼▼ {% block content %} boshlanishi ▼▼▼ -->
+<div class="card shadow-sm border-0 "><div class="card-body"><input type="radio" name="st" id="s0" class="d-none" checked><input type="radio" name="st" id="s1" class="d-none"><input type="radio" name="st" id="s2" class="d-none"><input type="radio" name="st" id="s3" class="d-none"><input type="radio" name="st" id="s4" class="d-none"><ul class="nav nav-tabs mb-3"><li class="nav-item"><label class="nav-link l0" for="s0">Umumiy</label></li><li class="nav-item"><label class="nav-link l1" for="s1">Kassa</label></li><li class="nav-item"><label class="nav-link l2" for="s2">Ombor</label></li><li class="nav-item"><label class="nav-link l3" for="s3">Ko'rinish</label></li><li class="nav-item"><label class="nav-link l4" for="s4">Ma'lumotlar</label></li></ul><div class="tab-content"><div class="tab-pane p0"><div class="row g-3"><div class="col-md-4"><label class="form-label">Dorixona nomi</label><input class="form-control" type="text" value="MediCore Dorixona"></div><div class="col-md-4"><label class="form-label">Manzil</label><input class="form-control" type="text" value="Toshkent sh."></div><div class="col-md-4"><label class="form-label">Telefon</label><input class="form-control" type="text" value="+998 71 000 00 00"></div></div></div><div class="tab-pane p1"><div class="row g-3"><div class="col-md-4"><label class="form-label">Standart to'lov</label><select class="form-select"><option selected>Naqd</option><option>Karta</option><option>O&#x27;tkazma</option></select></div><div class="col-md-4"><label class="form-label">Chegirmaga ruxsat</label><select class="form-select"><option selected>ha</option><option>yo&#x27;q</option></select></div><div class="col-md-4"><label class="form-label">Maksimal chegirma %</label><input class="form-control" type="number" value="20"></div><div class="col-md-6"><label class="form-label">Soliq (QQS) %</label><input class="form-control" type="number" value="0"></div><div class="col-md-6"><label class="form-label">Chek oxiridagi matn</label><input class="form-control" type="text" value="Xaridingiz uchun rahmat!"></div></div></div><div class="tab-pane p2"><div class="row g-3"><div class="col-md-6"><label class="form-label">Standart minimal qoldiq</label><input class="form-control" type="number" value="10"></div><div class="col-md-6"><label class="form-label">Muddat ogohlantirish (kun)</label><input class="form-control" type="number" value="30"></div></div></div><div class="tab-pane p3"><div class="row g-3"><div class="col-md-6"><label class="form-label">Asosiy rang</label><input class="form-control form-control-color" type="color" value="#0f766e"></div><div class="col-md-6"><label class="form-label">Ixcham rejim</label><select class="form-select"><option selected>yo&#x27;q</option><option>ha</option></select></div><div class="col-md-6"><label class="form-label">Mavzu</label><select class="form-select"><option selected>Yorug&#x27;</option><option>Qorong&#x27;i</option></select></div></div></div><div class="tab-pane p4"><div class="d-flex gap-2"><a class="btn btn-outline-primary" href="#">Eksport (JSON)</a><a class="btn btn-outline-primary" href="#">Import</a><a class="btn btn-danger" href="#reset">Demo ma'lumotlarni tiklash</a></div></div></div><div class="mt-4 save-row"><a class="btn btn-primary" href="#">Saqlash</a></div></div></div>
+<!-- ▲▲▲ {% endblock %} tugashi ▲▲▲ -->
+</main>
+</div>
+</div>
+<!-- ▼ {% block modals %} ▼ -->
+<!-- Modal: #reset (CSS :target orqali ochiladi) -->
+<div class="modal" id="reset" tabindex="-1"><a class="modal-bd" href="#"></a><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm"><div class="modal-content"><div class="modal-header"><h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a></div><div class="modal-body"><p class=mb-0>Barcha ma'lumotlar o'chirilib, demo qayta yaratiladi. Davom etasizmi?</p></div><div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a class="btn btn-outline-secondary" href="#">Bekor qilish</a></div></div></div></div>
+<!-- ▲ {% endblock %} ▲ -->
+</body>
+</html>
