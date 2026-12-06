@@ -39,10 +39,6 @@
                         href="{% url 'inventory:inventory' %}">Ombor</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {% if current_ns == 'inventory' and current_url == 'move' %}active{% endif %}"
-                        href="{% url 'inventory:move' %}">Harakatlar</a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link {% if current_ns == 'pos' and current_url == 'sale' %}active{% endif %}"
                         href="{% url 'pos:sale' %}">Sotuvlar</a>
                 </li>
