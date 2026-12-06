@@ -1,50 +1,146 @@
-<!doctype html>
-<html lang="uz">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Django: {% load static %} -->
-<title>Qaytarishlar — MediCore Dorixona</title>
-<link rel="stylesheet" href="static/css/bootstrap.min.css">
-<link rel="stylesheet" href="static/css/medicore.css">
-</head>
-<body>
-<input type="checkbox" id="nav-toggle" class="d-none">
-<div class="app">
-
-<!-- ===== SIDEBAR  (Django: {% include "partials/sidebar.html" %}) ===== -->
-<aside class="sidebar d-flex flex-column p-3">
-  <div class="brand mb-3 px-2">MediCore</div>
-  <ul class="nav nav-pills flex-column gap-1"><li class="nav-item"><a class="nav-link" href="dashboard.html">Bosh sahifa</a></li><li class="nav-item"><a class="nav-link" href="pos.html">Sotuv (kassa)</a></li><li class="nav-item"><a class="nav-link" href="medicines.html">Dorilar</a></li><li class="nav-item"><a class="nav-link" href="categories.html">Kategoriyalar</a></li><li class="nav-item"><a class="nav-link" href="inventory.html">Ombor</a></li><li class="nav-item"><a class="nav-link" href="moves.html">Harakatlar</a></li><li class="nav-item"><a class="nav-link" href="suppliers.html">Ta'minotchilar</a></li><li class="nav-item"><a class="nav-link" href="sales.html">Sotuvlar</a></li><li class="nav-item"><a class="nav-link active" href="returns.html">Qaytarishlar</a></li><li class="nav-item"><a class="nav-link" href="customers.html">Mijozlar</a></li><li class="nav-item"><a class="nav-link" href="expenses.html">Xarajatlar</a></li><li class="nav-item"><a class="nav-link" href="reports.html">Hisobotlar</a></li><li class="nav-item"><a class="nav-link" href="employees.html">Xodimlar</a></li><li class="nav-item"><a class="nav-link" href="audit.html">Jurnal</a></li><li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li><li class="nav-item"><a class="nav-link" href="settings.html">Sozlamalar</a></li></ul>
-</aside>
-
-<div class="content">
-<!-- ===== TOPBAR  (Django: {% include "partials/topbar.html" %}) ===== -->
-<header class="navbar bg-white border-bottom px-3 px-lg-4 py-2">
-  <div class="d-flex align-items-center gap-2">
-    <label for="nav-toggle" class="btn btn-outline-primary btn-sm d-lg-none">☰</label>
-    <h1 class="h5 mb-0 text-primary">Qaytarishlar</h1>
+{% extends 'base.html' %}
+{% block page_title %}Qaytarishlar{% endblock %}
+{% block content %}
+<div class="d-flex gap-2 mb-3"><input class="form-control" style="max-width:320px" value="CH-1003"
+    placeholder="Chek raqami (masalan CH-1003)"><a class="btn btn-primary" href="#find">Chekni topish</a></div>
+<div class="card shadow-sm border-0 ">
+  <div class="card-header bg-white fw-semibold text-primary">Qaytarishlar tarixi</div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 ">
+        <thead class="table-light">
+          <tr>
+            <th>Sana</th>
+            <th>Chek</th>
+            <th>Dori</th>
+            <th>Soni</th>
+            <th>Sabab</th>
+            <th>Summa</th>
+            <th>Sotuvchi</th>
+            <th>Qaytargan</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-12-04</td>
+            <td>CH-1003</td>
+            <td>Amoksitsillin 500 mg</td>
+            <td>1</td>
+            <td>Mijoz fikridan qaytdi</td>
+            <td>18 500 so'm</td>
+            <td>Jasur Toshmatov</td>
+            <td>Aziza Karimova</td>
+            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
+                href="#del">O'chirish</a></td>
+          </tr>
+          <tr>
+            <td>2026-12-03</td>
+            <td>CH-1005</td>
+            <td>Nurofen</td>
+            <td>1</td>
+            <td>Shikastlangan</td>
+            <td>32 000 so'm</td>
+            <td>Jasur Toshmatov</td>
+            <td>Jasur Toshmatov</td>
+            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
+                href="#del">O'chirish</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-  <div class="d-flex align-items-center gap-2">
-    <a class="text-decoration-none" href="profile.html">Aziza Karimova</a>
-    <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Admin</span>
-    <a class="btn btn-outline-primary btn-sm" href="login.html">Chiqish</a>
-  </div>
-</header>
+</div>
 
-<main class="p-3 p-lg-4">
-<!-- ▼▼▼ {% block content %} boshlanishi ▼▼▼ -->
-<div class="d-flex gap-2 mb-3"><input class="form-control" style="max-width:320px" value="CH-1003" placeholder="Chek raqami (masalan CH-1003)"><a class="btn btn-primary" href="#find">Chekni topish</a></div><div class="card shadow-sm border-0 "><div class="card-header bg-white fw-semibold text-primary">Qaytarishlar tarixi</div><div class="card-body p-0"><div class="table-responsive"><table class="table table-hover align-middle mb-0 "><thead class="table-light"><tr><th>Sana</th><th>Chek</th><th>Dori</th><th>Soni</th><th>Sabab</th><th>Summa</th><th>Sotuvchi</th><th>Qaytargan</th><th>Amal</th></tr></thead><tbody><tr><td>2026-12-04</td><td>CH-1003</td><td>Amoksitsillin 500 mg</td><td>1</td><td>Mijoz fikridan qaytdi</td><td>18 500 so'm</td><td>Jasur Toshmatov</td><td>Aziza Karimova</td><td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger" href="#del">O'chirish</a></td></tr><tr><td>2026-12-03</td><td>CH-1005</td><td>Nurofen</td><td>1</td><td>Shikastlangan</td><td>32 000 so'm</td><td>Jasur Toshmatov</td><td>Jasur Toshmatov</td><td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger" href="#del">O'chirish</a></td></tr></tbody></table></div></div></div>
-<!-- ▲▲▲ {% endblock %} tugashi ▲▲▲ -->
-</main>
+
+<div class="modal" id="find" tabindex="-1"><a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Chek CH-1003</h5><a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 ">
+            <thead class="table-light">
+              <tr>
+                <th>Dori</th>
+                <th>Sotilgan</th>
+                <th>Qaytarilgan</th>
+                <th>Qaytarish</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nurofen</td>
+                <td>1</td>
+                <td>0</td>
+                <td><input class="form-control form-control-sm" type="number" min="0" value="0" style="width:90px"></td>
+              </tr>
+              <tr>
+                <td>No-Shpa</td>
+                <td>2</td>
+                <td>0</td>
+                <td><input class="form-control form-control-sm" type="number" min="0" value="0" style="width:90px"></td>
+              </tr>
+              <tr>
+                <td>Loratadin 10 mg</td>
+                <td>3</td>
+                <td>0</td>
+                <td><input class="form-control form-control-sm" type="number" min="0" value="0" style="width:90px"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div><select class="form-select mt-3">
+          <option>Mijoz fikridan qaytdi</option>
+          <option>Noto'g'ri dori berilgan</option>
+          <option>Shikastlangan</option>
+          <option>Muddati o'tgan</option>
+        </select>
+      </div>
+      <div class="modal-footer"><a class="btn btn-primary" href="#">Tasdiqlash</a><a class="btn btn-outline-secondary"
+          href="#">Bekor</a></div>
+    </div>
+  </div>
 </div>
-</div>
-<!-- ▼ {% block modals %} ▼ -->
-<!-- Modal: #find (CSS :target orqali ochiladi) -->
-<div class="modal" id="find" tabindex="-1"><a class="modal-bd" href="#"></a><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title text-primary">Chek CH-1003</h5><a class="btn-close" href="#"></a></div><div class="modal-body"><div class="table-responsive"><table class="table table-hover align-middle mb-0 "><thead class="table-light"><tr><th>Dori</th><th>Sotilgan</th><th>Qaytarilgan</th><th>Qaytarish</th></tr></thead><tbody><tr><td>Nurofen</td><td>1</td><td>0</td><td><input class="form-control form-control-sm" type="number" min="0" value="0" style="width:90px"></td></tr><tr><td>No-Shpa</td><td>2</td><td>0</td><td><input class="form-control form-control-sm" type="number" min="0" value="0" style="width:90px"></td></tr><tr><td>Loratadin 10 mg</td><td>3</td><td>0</td><td><input class="form-control form-control-sm" type="number" min="0" value="0" style="width:90px"></td></tr></tbody></table></div><select class="form-select mt-3"><option>Mijoz fikridan qaytdi</option><option>Noto'g'ri dori berilgan</option><option>Shikastlangan</option><option>Muddati o'tgan</option></select></div><div class="modal-footer"><a class="btn btn-primary" href="#">Tasdiqlash</a><a class="btn btn-outline-secondary" href="#">Bekor</a></div></div></div></div>
 <!-- Modal: #edit (CSS :target orqali ochiladi) -->
-<div class="modal" id="edit" tabindex="-1"><a class="modal-bd" href="#"></a><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable "><div class="modal-content"><div class="modal-header"><h5 class="modal-title text-primary">Qaytarishni tahrirlash</h5><a class="btn-close" href="#"></a></div><div class="modal-body"><div class="row g-3"><div class="col-md-6"><label class="form-label">Soni</label><input class="form-control" type="number" value="1"></div><div class="col-md-6"><label class="form-label">Sabab</label><select class="form-select"><option selected>Mijoz fikridan qaytdi</option><option>Noto&#x27;g&#x27;ri dori berilgan</option><option>Shikastlangan</option><option>Muddati o&#x27;tgan</option></select></div></div></div><div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary" href="#">Bekor qilish</a></div></div></div></div>
+<div class="modal" id="edit" tabindex="-1"><a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable ">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Qaytarishni tahrirlash</h5><a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Soni</label><input class="form-control" type="number"
+              value="1"></div>
+          <div class="col-md-6"><label class="form-label">Sabab</label><select class="form-select">
+              <option selected>Mijoz fikridan qaytdi</option>
+              <option>Noto&#x27;g&#x27;ri dori berilgan</option>
+              <option>Shikastlangan</option>
+              <option>Muddati o&#x27;tgan</option>
+            </select></div>
+        </div>
+      </div>
+      <div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary"
+          href="#">Bekor qilish</a></div>
+    </div>
+  </div>
+</div>
 <!-- Modal: #del (CSS :target orqali ochiladi) -->
-<div class="modal" id="del" tabindex="-1"><a class="modal-bd" href="#"></a><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm"><div class="modal-content"><div class="modal-header"><h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a></div><div class="modal-body"><p class=mb-0>Qaytarish o'chirilsinmi? Sotuv va ombor avvalgi holatga qaytadi.</p></div><div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a class="btn btn-outline-secondary" href="#">Bekor qilish</a></div></div></div></div>
-<!-- ▲ {% endblock %} ▲ -->
-</body>
-</html>
+<div class="modal" id="del" tabindex="-1"><a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <p class=mb-0>Qaytarish o'chirilsinmi? Sotuv va ombor avvalgi holatga qaytadi.</p>
+      </div>
+      <div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a
+          class="btn btn-outline-secondary" href="#">Bekor qilish</a></div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

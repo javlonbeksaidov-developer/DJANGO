@@ -1,44 +1,122 @@
-<!doctype html>
-<html lang="uz">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Django: {% load static %} -->
-<title>Hisobotlar — MediCore Dorixona</title>
-<link rel="stylesheet" href="static/css/bootstrap.min.css">
-<link rel="stylesheet" href="static/css/medicore.css">
-</head>
-<body>
-<input type="checkbox" id="nav-toggle" class="d-none">
-<div class="app">
-
-<!-- ===== SIDEBAR  (Django: {% include "partials/sidebar.html" %}) ===== -->
-<aside class="sidebar d-flex flex-column p-3">
-  <div class="brand mb-3 px-2">MediCore</div>
-  <ul class="nav nav-pills flex-column gap-1"><li class="nav-item"><a class="nav-link" href="dashboard.html">Bosh sahifa</a></li><li class="nav-item"><a class="nav-link" href="pos.html">Sotuv (kassa)</a></li><li class="nav-item"><a class="nav-link" href="medicines.html">Dorilar</a></li><li class="nav-item"><a class="nav-link" href="categories.html">Kategoriyalar</a></li><li class="nav-item"><a class="nav-link" href="inventory.html">Ombor</a></li><li class="nav-item"><a class="nav-link" href="moves.html">Harakatlar</a></li><li class="nav-item"><a class="nav-link" href="suppliers.html">Ta'minotchilar</a></li><li class="nav-item"><a class="nav-link" href="sales.html">Sotuvlar</a></li><li class="nav-item"><a class="nav-link" href="returns.html">Qaytarishlar</a></li><li class="nav-item"><a class="nav-link" href="customers.html">Mijozlar</a></li><li class="nav-item"><a class="nav-link" href="expenses.html">Xarajatlar</a></li><li class="nav-item"><a class="nav-link active" href="reports.html">Hisobotlar</a></li><li class="nav-item"><a class="nav-link" href="employees.html">Xodimlar</a></li><li class="nav-item"><a class="nav-link" href="audit.html">Jurnal</a></li><li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li><li class="nav-item"><a class="nav-link" href="settings.html">Sozlamalar</a></li></ul>
-</aside>
-
-<div class="content">
-<!-- ===== TOPBAR  (Django: {% include "partials/topbar.html" %}) ===== -->
-<header class="navbar bg-white border-bottom px-3 px-lg-4 py-2">
-  <div class="d-flex align-items-center gap-2">
-    <label for="nav-toggle" class="btn btn-outline-primary btn-sm d-lg-none">☰</label>
-    <h1 class="h5 mb-0 text-primary">Hisobotlar</h1>
+{% extends 'base.html' %}
+{% block page_title %}Hisobotlar{% endblock %}
+{% block content %}
+<div class="row g-2 mb-3 align-items-end">
+  <div class="col-auto"><label class="form-label">Dan</label><input class="form-control" type="date" value="2026-11-29">
   </div>
-  <div class="d-flex align-items-center gap-2">
-    <a class="text-decoration-none" href="profile.html">Aziza Karimova</a>
-    <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Admin</span>
-    <a class="btn btn-outline-primary btn-sm" href="login.html">Chiqish</a>
+  <div class="col-auto"><label class="form-label">Gacha</label><input class="form-control" type="date"
+      value="2026-12-05"></div>
+  <div class="col-auto"><a class="btn btn-outline-primary" href="#">CSV</a></div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl-3">
+    <div class="card shadow-sm border-0 border-start border-4 border-success h-100">
+      <div class="card-body py-3">
+        <div class="text-body-secondary small">Tushum</div>
+        <div class="fs-5 fw-bold">825 100 so'm</div>
+      </div>
+    </div>
   </div>
-</header>
+  <div class="col-6 col-xl-3">
+    <div class="card shadow-sm border-0 border-start border-4 border-primary h-100">
+      <div class="card-body py-3">
+        <div class="text-body-secondary small">Tannarx</div>
+        <div class="fs-5 fw-bold">577 570 so'm</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card shadow-sm border-0 border-start border-4 border-warning h-100">
+      <div class="card-body py-3">
+        <div class="text-body-secondary small">Xarajat</div>
+        <div class="fs-5 fw-bold">3 320 000 so'm</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card shadow-sm border-0 border-start border-4 border-danger h-100">
+      <div class="card-body py-3">
+        <div class="text-body-secondary small">Sof foyda</div>
+        <div class="fs-5 fw-bold">-3 072 470 so'm</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card shadow-sm border-0 ">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 ">
+        <thead class="table-light">
+          <tr>
+            <th>Sana</th>
+            <th>Cheklar</th>
+            <th>Tushum</th>
+            <th>Tannarx</th>
+            <th>Xarajat</th>
+            <th>Foyda</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-12-05</td>
+            <td>2</td>
+            <td>45 500 so'm</td>
+            <td>31 850 so'm</td>
+            <td>2 500 000 so'm</td>
+            <td><span class="badge rounded-pill text-bg-danger">-2 486 350 so'm</span></td>
+          </tr>
+          <tr>
+            <td>2026-12-04</td>
+            <td>2</td>
+            <td>121 600 so'm</td>
+            <td>85 120 so'm</td>
+            <td>640 000 so'm</td>
+            <td><span class="badge rounded-pill text-bg-danger">-603 520 so'm</span></td>
+          </tr>
+          <tr>
+            <td>2026-12-03</td>
+            <td>2</td>
+            <td>119 000 so'm</td>
+            <td>83 300 so'm</td>
+            <td>180 000 so'm</td>
+            <td><span class="badge rounded-pill text-bg-danger">-144 300 so'm</span></td>
+          </tr>
+          <tr>
+            <td>2026-12-02</td>
+            <td>2</td>
+            <td>77 500 so'm</td>
+            <td>54 250 so'm</td>
+            <td>0 so'm</td>
+            <td>23 250 so'm</td>
+          </tr>
+          <tr>
+            <td>2026-12-01</td>
+            <td>2</td>
+            <td>232 000 so'm</td>
+            <td>162 400 so'm</td>
+            <td>0 so'm</td>
+            <td>69 600 so'm</td>
+          </tr>
+          <tr>
+            <td>2026-11-30</td>
+            <td>2</td>
+            <td>120 500 so'm</td>
+            <td>84 350 so'm</td>
+            <td>0 so'm</td>
+            <td>36 150 so'm</td>
+          </tr>
+          <tr>
+            <td>2026-11-29</td>
+            <td>2</td>
+            <td>109 000 so'm</td>
+            <td>76 300 so'm</td>
+            <td>0 so'm</td>
+            <td>32 700 so'm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
-<main class="p-3 p-lg-4">
-<!-- ▼▼▼ {% block content %} boshlanishi ▼▼▼ -->
-<div class="row g-2 mb-3 align-items-end"><div class="col-auto"><label class="form-label">Dan</label><input class="form-control" type="date" value="2026-11-29"></div><div class="col-auto"><label class="form-label">Gacha</label><input class="form-control" type="date" value="2026-12-05"></div><div class="col-auto"><a class="btn btn-outline-primary" href="#">CSV</a></div></div><div class="row g-3 mb-3"><div class="col-6 col-xl-3"><div class="card shadow-sm border-0 border-start border-4 border-success h-100"><div class="card-body py-3"><div class="text-body-secondary small">Tushum</div><div class="fs-5 fw-bold">825 100 so'm</div></div></div></div><div class="col-6 col-xl-3"><div class="card shadow-sm border-0 border-start border-4 border-primary h-100"><div class="card-body py-3"><div class="text-body-secondary small">Tannarx</div><div class="fs-5 fw-bold">577 570 so'm</div></div></div></div><div class="col-6 col-xl-3"><div class="card shadow-sm border-0 border-start border-4 border-warning h-100"><div class="card-body py-3"><div class="text-body-secondary small">Xarajat</div><div class="fs-5 fw-bold">3 320 000 so'm</div></div></div></div><div class="col-6 col-xl-3"><div class="card shadow-sm border-0 border-start border-4 border-danger h-100"><div class="card-body py-3"><div class="text-body-secondary small">Sof foyda</div><div class="fs-5 fw-bold">-3 072 470 so'm</div></div></div></div></div><div class="card shadow-sm border-0 "><div class="card-body"><div class="table-responsive"><table class="table table-hover align-middle mb-0 "><thead class="table-light"><tr><th>Sana</th><th>Cheklar</th><th>Tushum</th><th>Tannarx</th><th>Xarajat</th><th>Foyda</th></tr></thead><tbody><tr><td>2026-12-05</td><td>2</td><td>45 500 so'm</td><td>31 850 so'm</td><td>2 500 000 so'm</td><td><span class="badge rounded-pill text-bg-danger">-2 486 350 so'm</span></td></tr><tr><td>2026-12-04</td><td>2</td><td>121 600 so'm</td><td>85 120 so'm</td><td>640 000 so'm</td><td><span class="badge rounded-pill text-bg-danger">-603 520 so'm</span></td></tr><tr><td>2026-12-03</td><td>2</td><td>119 000 so'm</td><td>83 300 so'm</td><td>180 000 so'm</td><td><span class="badge rounded-pill text-bg-danger">-144 300 so'm</span></td></tr><tr><td>2026-12-02</td><td>2</td><td>77 500 so'm</td><td>54 250 so'm</td><td>0 so'm</td><td>23 250 so'm</td></tr><tr><td>2026-12-01</td><td>2</td><td>232 000 so'm</td><td>162 400 so'm</td><td>0 so'm</td><td>69 600 so'm</td></tr><tr><td>2026-11-30</td><td>2</td><td>120 500 so'm</td><td>84 350 so'm</td><td>0 so'm</td><td>36 150 so'm</td></tr><tr><td>2026-11-29</td><td>2</td><td>109 000 so'm</td><td>76 300 so'm</td><td>0 so'm</td><td>32 700 so'm</td></tr></tbody></table></div></div></div>
-<!-- ▲▲▲ {% endblock %} tugashi ▲▲▲ -->
-</main>
-</div>
-</div>
-<!-- ▼ {% block modals %} ▼ -->
-<!-- ▲ {% endblock %} ▲ -->
-</body>
-</html>
+{% endblock content %}

@@ -1,50 +1,114 @@
-<!doctype html>
-<html lang="uz">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Django: {% load static %} -->
-<title>Xarajatlar — MediCore Dorixona</title>
-<link rel="stylesheet" href="static/css/bootstrap.min.css">
-<link rel="stylesheet" href="static/css/medicore.css">
-</head>
-<body>
-<input type="checkbox" id="nav-toggle" class="d-none">
-<div class="app">
-
-<!-- ===== SIDEBAR  (Django: {% include "partials/sidebar.html" %}) ===== -->
-<aside class="sidebar d-flex flex-column p-3">
-  <div class="brand mb-3 px-2">MediCore</div>
-  <ul class="nav nav-pills flex-column gap-1"><li class="nav-item"><a class="nav-link" href="dashboard.html">Bosh sahifa</a></li><li class="nav-item"><a class="nav-link" href="pos.html">Sotuv (kassa)</a></li><li class="nav-item"><a class="nav-link" href="medicines.html">Dorilar</a></li><li class="nav-item"><a class="nav-link" href="categories.html">Kategoriyalar</a></li><li class="nav-item"><a class="nav-link" href="inventory.html">Ombor</a></li><li class="nav-item"><a class="nav-link" href="moves.html">Harakatlar</a></li><li class="nav-item"><a class="nav-link" href="suppliers.html">Ta'minotchilar</a></li><li class="nav-item"><a class="nav-link" href="sales.html">Sotuvlar</a></li><li class="nav-item"><a class="nav-link" href="returns.html">Qaytarishlar</a></li><li class="nav-item"><a class="nav-link" href="customers.html">Mijozlar</a></li><li class="nav-item"><a class="nav-link active" href="expenses.html">Xarajatlar</a></li><li class="nav-item"><a class="nav-link" href="reports.html">Hisobotlar</a></li><li class="nav-item"><a class="nav-link" href="employees.html">Xodimlar</a></li><li class="nav-item"><a class="nav-link" href="audit.html">Jurnal</a></li><li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li><li class="nav-item"><a class="nav-link" href="settings.html">Sozlamalar</a></li></ul>
-</aside>
-
-<div class="content">
-<!-- ===== TOPBAR  (Django: {% include "partials/topbar.html" %}) ===== -->
-<header class="navbar bg-white border-bottom px-3 px-lg-4 py-2">
-  <div class="d-flex align-items-center gap-2">
-    <label for="nav-toggle" class="btn btn-outline-primary btn-sm d-lg-none">☰</label>
-    <h1 class="h5 mb-0 text-primary">Xarajatlar</h1>
+{% extends 'base.html' %}
+{% block page_title %}Xarajatlar{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap gap-2 mb-3"><input class="form-control" style="max-width:320px"
+    placeholder="Qidirish..."><a class='btn btn-primary ms-auto' href='#add'>+ Qo'shish</a></div>
+<div class="card shadow-sm border-0 ">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 ">
+        <thead class="table-light">
+          <tr>
+            <th>Nomi</th>
+            <th>Summa</th>
+            <th>Sana</th>
+            <th>Izoh</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ijara</td>
+            <td>2 500 000 so'm</td>
+            <td>2026-12-05</td>
+            <td></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
+                href="#del">O'chirish</a></td>
+          </tr>
+          <tr>
+            <td>Kommunal</td>
+            <td>640 000 so'm</td>
+            <td>2026-12-04</td>
+            <td></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
+                href="#del">O'chirish</a></td>
+          </tr>
+          <tr>
+            <td>Transport</td>
+            <td>180 000 so'm</td>
+            <td>2026-12-03</td>
+            <td></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
+                href="#del">O'chirish</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-  <div class="d-flex align-items-center gap-2">
-    <a class="text-decoration-none" href="profile.html">Aziza Karimova</a>
-    <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Admin</span>
-    <a class="btn btn-outline-primary btn-sm" href="login.html">Chiqish</a>
-  </div>
-</header>
+</div>
 
-<main class="p-3 p-lg-4">
-<!-- ▼▼▼ {% block content %} boshlanishi ▼▼▼ -->
-<div class="d-flex flex-wrap gap-2 mb-3"><input class="form-control" style="max-width:320px" placeholder="Qidirish..."><a class='btn btn-primary ms-auto' href='#add'>+ Qo'shish</a></div><div class="card shadow-sm border-0 "><div class="card-body"><div class="table-responsive"><table class="table table-hover align-middle mb-0 "><thead class="table-light"><tr><th>Nomi</th><th>Summa</th><th>Sana</th><th>Izoh</th><th>Amal</th></tr></thead><tbody><tr><td>Ijara</td><td>2 500 000 so'm</td><td>2026-12-05</td><td></td><td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger" href="#del">O'chirish</a></td></tr><tr><td>Kommunal</td><td>640 000 so'm</td><td>2026-12-04</td><td></td><td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger" href="#del">O'chirish</a></td></tr><tr><td>Transport</td><td>180 000 so'm</td><td>2026-12-03</td><td></td><td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger" href="#del">O'chirish</a></td></tr></tbody></table></div></div></div>
-<!-- ▲▲▲ {% endblock %} tugashi ▲▲▲ -->
-</main>
-</div>
-</div>
-<!-- ▼ {% block modals %} ▼ -->
 <!-- Modal: #add (CSS :target orqali ochiladi) -->
-<div class="modal" id="add" tabindex="-1"><a class="modal-bd" href="#"></a><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable "><div class="modal-content"><div class="modal-header"><h5 class="modal-title text-primary">Yangi xarajat</h5><a class="btn-close" href="#"></a></div><div class="modal-body"><div class="row g-3"><div class="col-md-6"><label class="form-label">Xarajat nomi</label><input class="form-control" type="text" value=""></div><div class="col-md-6"><label class="form-label">Summa</label><input class="form-control" type="number" value="0"></div><div class="col-md-6"><label class="form-label">Sana</label><input class="form-control" type="date" value="2026-12-05"></div><div class="col-md-6"><label class="form-label">Izoh</label><input class="form-control" type="text" value=""></div></div></div><div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary" href="#">Bekor qilish</a></div></div></div></div>
+<div class="modal" id="add" tabindex="-1"><a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable ">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Yangi xarajat</h5><a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Xarajat nomi</label><input class="form-control" type="text"
+              value=""></div>
+          <div class="col-md-6"><label class="form-label">Summa</label><input class="form-control" type="number"
+              value="0"></div>
+          <div class="col-md-6"><label class="form-label">Sana</label><input class="form-control" type="date"
+              value="2026-12-05"></div>
+          <div class="col-md-6"><label class="form-label">Izoh</label><input class="form-control" type="text" value="">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary"
+          href="#">Bekor qilish</a></div>
+    </div>
+  </div>
+</div>
 <!-- Modal: #edit (CSS :target orqali ochiladi) -->
-<div class="modal" id="edit" tabindex="-1"><a class="modal-bd" href="#"></a><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable "><div class="modal-content"><div class="modal-header"><h5 class="modal-title text-primary">Xarajatni tahrirlash</h5><a class="btn-close" href="#"></a></div><div class="modal-body"><div class="row g-3"><div class="col-md-6"><label class="form-label">Xarajat nomi</label><input class="form-control" type="text" value="Ijara"></div><div class="col-md-6"><label class="form-label">Summa</label><input class="form-control" type="number" value="2500000"></div><div class="col-md-6"><label class="form-label">Sana</label><input class="form-control" type="date" value="2026-12-05"></div><div class="col-md-6"><label class="form-label">Izoh</label><input class="form-control" type="text" value=""></div></div></div><div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary" href="#">Bekor qilish</a></div></div></div></div>
+<div class="modal" id="edit" tabindex="-1"><a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable ">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Xarajatni tahrirlash</h5><a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Xarajat nomi</label><input class="form-control" type="text"
+              value="Ijara"></div>
+          <div class="col-md-6"><label class="form-label">Summa</label><input class="form-control" type="number"
+              value="2500000"></div>
+          <div class="col-md-6"><label class="form-label">Sana</label><input class="form-control" type="date"
+              value="2026-12-05"></div>
+          <div class="col-md-6"><label class="form-label">Izoh</label><input class="form-control" type="text" value="">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary"
+          href="#">Bekor qilish</a></div>
+    </div>
+  </div>
+</div>
 <!-- Modal: #del (CSS :target orqali ochiladi) -->
-<div class="modal" id="del" tabindex="-1"><a class="modal-bd" href="#"></a><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm"><div class="modal-content"><div class="modal-header"><h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a></div><div class="modal-body"><p class=mb-0>O'chirishni tasdiqlaysizmi?</p></div><div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a class="btn btn-outline-secondary" href="#">Bekor qilish</a></div></div></div></div>
-<!-- ▲ {% endblock %} ▲ -->
-</body>
-</html>
+<div class="modal" id="del" tabindex="-1"><a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <p class=mb-0>O'chirishni tasdiqlaysizmi?</p>
+      </div>
+      <div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a
+          class="btn btn-outline-secondary" href="#">Bekor qilish</a></div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
