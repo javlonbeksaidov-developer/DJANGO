@@ -16,33 +16,79 @@
 
         <aside class="sidebar d-flex flex-column p-3">
             <div class="brand mb-3 px-2">MediCore</div>
+            {% with current_url=request.resolver_match.url_name current_ns=request.resolver_match.namespace %}
             <ul class="nav nav-pills flex-column gap-1">
-                <li class="nav-item"><a class="nav-link active" href="{% url 'main:dashboard' %}">Bosh sahifa</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'pos:pos' %}">Sotuv (kassa)</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'dorilar:dori' %}">Dorilar</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'dorilar:category' %}l">Kategoriyalar</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'inventory:inventory' %}">Ombor</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'inventory:move' %}">Harakatlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'pos:sale' %}">Sotuvlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'pos:return' %}">Qaytarishlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'reports:expense' %}">Xarajatlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'reports:report' %}">Hisobotlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'accounts:employee' %}">Xodimlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'reports:audit' %}">Jurnal</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">Profil</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'main:setting' %}">Sozlamalar</a></li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'main' and current_url == 'dashboard' %}active{% endif %}"
+                        href="{% url 'main:dashboard' %}">Bosh sahifa</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'pos' and current_url == 'pos' %}active{% endif %}"
+                        href="{% url 'pos:pos' %}">Sotuv (kassa)</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'dorilar' and current_url == 'dori' %}active{% endif %}"
+                        href="{% url 'dorilar:dori' %}">Dorilar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'dorilar' and current_url == 'category' %}active{% endif %}"
+                        href="{% url 'dorilar:category' %}">Kategoriyalar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'inventory' and current_url == 'inventory' %}active{% endif %}"
+                        href="{% url 'inventory:inventory' %}">Ombor</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'inventory' and current_url == 'move' %}active{% endif %}"
+                        href="{% url 'inventory:move' %}">Harakatlar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'pos' and current_url == 'sale' %}active{% endif %}"
+                        href="{% url 'pos:sale' %}">Sotuvlar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'pos' and current_url == 'return' %}active{% endif %}"
+                        href="{% url 'pos:return' %}">Qaytarishlar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'reports' and current_url == 'expense' %}active{% endif %}"
+                        href="{% url 'reports:expense' %}">Xarajatlar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'reports' and current_url == 'report' %}active{% endif %}"
+                        href="{% url 'reports:report' %}">Hisobotlar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'accounts' and current_url == 'employee' %}active{% endif %}"
+                        href="{% url 'accounts:employee' %}">Xodimlar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'reports' and current_url == 'audit' %}active{% endif %}"
+                        href="{% url 'reports:audit' %}">Jurnal</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'accounts' and current_url == 'profile' %}active{% endif %}"
+                        href="{% url 'accounts:profile' %}">Profil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if current_ns == 'main' and current_url == 'setting' %}active{% endif %}"
+                        href="{% url 'main:setting' %}">Sozlamalar</a>
+                </li>
             </ul>
+            {% endwith %}
         </aside>
 
         <div class="content">
             <header class="navbar bg-white border-bottom px-3 px-lg-4 py-2">
                 <div class="d-flex align-items-center gap-2">
                     <label for="nav-toggle" class="btn btn-outline-primary btn-sm d-lg-none">☰</label>
-                    <h1 class="h5 mb-0 text-primary">Bosh sahifa</h1>
+                    <h1 class="h5 mb-0 text-primary">{% block page_title %}Bosh sahifa{% endblock %}</h1>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <a class="text-decoration-none" href="{% url 'accounts:profile' %}">{{request.user.employee_profile.full_name}}</a>
-                    <span class="badge rounded-pill bg-success-subtle text-success-emphasis">{{request.user.employee_profile.role}}</span>
+                    <a class="text-decoration-none"
+                        href="{% url 'accounts:profile' %}">{{request.user.employee_profile.full_name}}</a>
+                    <span
+                        class="badge rounded-pill bg-success-subtle text-success-emphasis">{{request.user.employee_profile.role}}</span>
 
                     <form method="post" action="{% url 'accounts:logout' %}">
                         {% csrf_token %}
@@ -52,6 +98,11 @@
             </header>
 
             <main class="p-3 p-lg-4">
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-info py-2">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
 
                 {% block content %} {% endblock content %}
 

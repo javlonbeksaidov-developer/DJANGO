@@ -1,48 +1,338 @@
-<!doctype html>
-<html lang="uz">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Django: {% load static %} -->
-<title>Ombor — MediCore Dorixona</title>
-<link rel="stylesheet" href="static/css/bootstrap.min.css">
-<link rel="stylesheet" href="static/css/medicore.css">
-</head>
-<body>
-<input type="checkbox" id="nav-toggle" class="d-none">
-<div class="app">
+{% extends 'base.html' %}
+{% block page_title %}Ombor{% endblock %}
+{% block content %}
 
-<!-- ===== SIDEBAR  (Django: {% include "partials/sidebar.html" %}) ===== -->
-<aside class="sidebar d-flex flex-column p-3">
-  <div class="brand mb-3 px-2">MediCore</div>
-  <ul class="nav nav-pills flex-column gap-1"><li class="nav-item"><a class="nav-link" href="dashboard.html">Bosh sahifa</a></li><li class="nav-item"><a class="nav-link" href="pos.html">Sotuv (kassa)</a></li><li class="nav-item"><a class="nav-link" href="medicines.html">Dorilar</a></li><li class="nav-item"><a class="nav-link" href="categories.html">Kategoriyalar</a></li><li class="nav-item"><a class="nav-link active" href="inventory.html">Ombor</a></li><li class="nav-item"><a class="nav-link" href="moves.html">Harakatlar</a></li><li class="nav-item"><a class="nav-link" href="suppliers.html">Ta'minotchilar</a></li><li class="nav-item"><a class="nav-link" href="sales.html">Sotuvlar</a></li><li class="nav-item"><a class="nav-link" href="returns.html">Qaytarishlar</a></li><li class="nav-item"><a class="nav-link" href="customers.html">Mijozlar</a></li><li class="nav-item"><a class="nav-link" href="expenses.html">Xarajatlar</a></li><li class="nav-item"><a class="nav-link" href="reports.html">Hisobotlar</a></li><li class="nav-item"><a class="nav-link" href="employees.html">Xodimlar</a></li><li class="nav-item"><a class="nav-link" href="audit.html">Jurnal</a></li><li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li><li class="nav-item"><a class="nav-link" href="settings.html">Sozlamalar</a></li></ul>
-</aside>
+        <div class="row g-3 mb-3">
+          <div class="col-6 col-xl-3">
+            <div class="card shadow-sm border-0 border-start border-4 border-primary h-100">
+              <div class="card-body py-3">
+                <div class="text-body-secondary small">Jami birlik</div>
+                <div class="fs-5 fw-bold">1298</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="card shadow-sm border-0 border-start border-4 border-success h-100">
+              <div class="card-body py-3">
+                <div class="text-body-secondary small">Ombor qiymati</div>
+                <div class="fs-5 fw-bold">17 633 280 so'm</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="card shadow-sm border-0 border-start border-4 border-danger h-100">
+              <div class="card-body py-3">
+                <div class="text-body-secondary small">Muddati o'tgan</div>
+                <div class="fs-5 fw-bold">3</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="card shadow-sm border-0 border-start border-4 border-warning h-100">
+              <div class="card-body py-3">
+                <div class="text-body-secondary small">30 kun ichida</div>
+                <div class="fs-5 fw-bold">4</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-3"><a class="btn btn-primary" href="#in">+ Kirim (yangi partiya)</a></div>
+        <div class="card shadow-sm border-0 ">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 ">
+                <thead class="table-light">
+                  <tr>
+                    <th>Dori</th>
+                    <th>Partiya</th>
+                    <th>Yaroqlilik</th>
+                    <th>Holat</th>
+                    <th>Qoldiq</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Paratsetamol 500 mg</td>
+                    <td>B-2400</td>
+                    <td>2026-11-15</td>
+                    <td><span class="badge rounded-pill text-bg-danger">Muddati o'tgan</span></td>
+                    <td>4</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Faollashgan ko&#x27;mir</td>
+                    <td>B-2409</td>
+                    <td>2026-11-15</td>
+                    <td><span class="badge rounded-pill text-bg-danger">Muddati o'tgan</span></td>
+                    <td>47</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Yod eritmasi</td>
+                    <td>B-2418</td>
+                    <td>2026-11-15</td>
+                    <td><span class="badge rounded-pill text-bg-danger">Muddati o'tgan</span></td>
+                    <td>74</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Omeprazol 20 mg</td>
+                    <td>B-2405</td>
+                    <td>2026-12-30</td>
+                    <td><span class="badge rounded-pill text-bg-warning">30 kun ichida</span></td>
+                    <td>85</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Azitromitsin 500 mg</td>
+                    <td>B-2410</td>
+                    <td>2026-12-30</td>
+                    <td><span class="badge rounded-pill text-bg-warning">30 kun ichida</span></td>
+                    <td>60</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Rehidron</td>
+                    <td>B-2415</td>
+                    <td>2026-12-30</td>
+                    <td><span class="badge rounded-pill text-bg-warning">30 kun ichida</span></td>
+                    <td>35</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Suprastin</td>
+                    <td>B-2420</td>
+                    <td>2026-12-30</td>
+                    <td><span class="badge rounded-pill text-bg-warning">30 kun ichida</span></td>
+                    <td>100</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Ibuprofen 200 mg</td>
+                    <td>B-2401</td>
+                    <td>2027-07-03</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>33</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Amoksitsillin 500 mg</td>
+                    <td>B-2402</td>
+                    <td>2027-07-13</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>46</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Setirizin 10 mg</td>
+                    <td>B-2403</td>
+                    <td>2027-07-23</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>59</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Vitamin C 500 mg</td>
+                    <td>B-2404</td>
+                    <td>2027-08-02</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>72</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Nurofen</td>
+                    <td>B-2406</td>
+                    <td>2027-08-22</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>98</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>No-Shpa</td>
+                    <td>B-2407</td>
+                    <td>2027-09-01</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>4</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Loratadin 10 mg</td>
+                    <td>B-2408</td>
+                    <td>2027-09-11</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>34</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Aspirin Kardio</td>
+                    <td>B-2411</td>
+                    <td>2027-10-11</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>73</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Validol</td>
+                    <td>B-2412</td>
+                    <td>2027-10-21</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>86</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Strepsils</td>
+                    <td>B-2413</td>
+                    <td>2027-10-31</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>99</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Terafly</td>
+                    <td>B-2414</td>
+                    <td>2027-11-10</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>4</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Pantenol spreyi</td>
+                    <td>B-2416</td>
+                    <td>2027-11-30</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>48</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Bint 5 sm</td>
+                    <td>B-2417</td>
+                    <td>2027-12-10</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>61</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Multivitamin bolalar</td>
+                    <td>B-2419</td>
+                    <td>2027-12-30</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>87</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Mezim Forte</td>
+                    <td>B-2421</td>
+                    <td>2028-01-19</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>4</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Analgin</td>
+                    <td>B-2422</td>
+                    <td>2028-01-29</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>36</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                  <tr>
+                    <td>Amlodipin 5 mg</td>
+                    <td>B-2423</td>
+                    <td>2028-02-08</td>
+                    <td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td>
+                    <td>49</td>
+                    <td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <nav class="mt-3">
+              <ul class="pagination pagination-sm justify-content-center mb-0">
+                <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">›</a></li>
+              </ul>
+              <div class="text-center small text-body-secondary mt-1">Jami: 24 ta</div>
+            </nav>
+          </div>
+        </div>
 
-<div class="content">
-<!-- ===== TOPBAR  (Django: {% include "partials/topbar.html" %}) ===== -->
-<header class="navbar bg-white border-bottom px-3 px-lg-4 py-2">
-  <div class="d-flex align-items-center gap-2">
-    <label for="nav-toggle" class="btn btn-outline-primary btn-sm d-lg-none">☰</label>
-    <h1 class="h5 mb-0 text-primary">Ombor</h1>
+      </main>
+    </div>
   </div>
-  <div class="d-flex align-items-center gap-2">
-    <a class="text-decoration-none" href="profile.html">Aziza Karimova</a>
-    <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Admin</span>
-    <a class="btn btn-outline-primary btn-sm" href="login.html">Chiqish</a>
-  </div>
-</header>
 
-<main class="p-3 p-lg-4">
-<!-- ▼▼▼ {% block content %} boshlanishi ▼▼▼ -->
-<div class="row g-3 mb-3"><div class="col-6 col-xl-3"><div class="card shadow-sm border-0 border-start border-4 border-primary h-100"><div class="card-body py-3"><div class="text-body-secondary small">Jami birlik</div><div class="fs-5 fw-bold">1298</div></div></div></div><div class="col-6 col-xl-3"><div class="card shadow-sm border-0 border-start border-4 border-success h-100"><div class="card-body py-3"><div class="text-body-secondary small">Ombor qiymati</div><div class="fs-5 fw-bold">17 633 280 so'm</div></div></div></div><div class="col-6 col-xl-3"><div class="card shadow-sm border-0 border-start border-4 border-danger h-100"><div class="card-body py-3"><div class="text-body-secondary small">Muddati o'tgan</div><div class="fs-5 fw-bold">3</div></div></div></div><div class="col-6 col-xl-3"><div class="card shadow-sm border-0 border-start border-4 border-warning h-100"><div class="card-body py-3"><div class="text-body-secondary small">30 kun ichida</div><div class="fs-5 fw-bold">4</div></div></div></div></div><div class="mb-3"><a class="btn btn-primary" href="#in">+ Kirim (yangi partiya)</a></div><div class="card shadow-sm border-0 "><div class="card-body"><div class="table-responsive"><table class="table table-hover align-middle mb-0 "><thead class="table-light"><tr><th>Dori</th><th>Partiya</th><th>Yaroqlilik</th><th>Holat</th><th>Qoldiq</th><th></th></tr></thead><tbody><tr><td>Paratsetamol 500 mg</td><td>B-2400</td><td>2026-11-15</td><td><span class="badge rounded-pill text-bg-danger">Muddati o'tgan</span></td><td>4</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Faollashgan ko&#x27;mir</td><td>B-2409</td><td>2026-11-15</td><td><span class="badge rounded-pill text-bg-danger">Muddati o'tgan</span></td><td>47</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Yod eritmasi</td><td>B-2418</td><td>2026-11-15</td><td><span class="badge rounded-pill text-bg-danger">Muddati o'tgan</span></td><td>74</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Omeprazol 20 mg</td><td>B-2405</td><td>2026-12-30</td><td><span class="badge rounded-pill text-bg-warning">30 kun ichida</span></td><td>85</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Azitromitsin 500 mg</td><td>B-2410</td><td>2026-12-30</td><td><span class="badge rounded-pill text-bg-warning">30 kun ichida</span></td><td>60</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Rehidron</td><td>B-2415</td><td>2026-12-30</td><td><span class="badge rounded-pill text-bg-warning">30 kun ichida</span></td><td>35</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Suprastin</td><td>B-2420</td><td>2026-12-30</td><td><span class="badge rounded-pill text-bg-warning">30 kun ichida</span></td><td>100</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Ibuprofen 200 mg</td><td>B-2401</td><td>2027-07-03</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>33</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Amoksitsillin 500 mg</td><td>B-2402</td><td>2027-07-13</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>46</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Setirizin 10 mg</td><td>B-2403</td><td>2027-07-23</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>59</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Vitamin C 500 mg</td><td>B-2404</td><td>2027-08-02</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>72</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Nurofen</td><td>B-2406</td><td>2027-08-22</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>98</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>No-Shpa</td><td>B-2407</td><td>2027-09-01</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>4</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Loratadin 10 mg</td><td>B-2408</td><td>2027-09-11</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>34</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Aspirin Kardio</td><td>B-2411</td><td>2027-10-11</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>73</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Validol</td><td>B-2412</td><td>2027-10-21</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>86</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Strepsils</td><td>B-2413</td><td>2027-10-31</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>99</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Terafly</td><td>B-2414</td><td>2027-11-10</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>4</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Pantenol spreyi</td><td>B-2416</td><td>2027-11-30</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>48</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Bint 5 sm</td><td>B-2417</td><td>2027-12-10</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>61</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Multivitamin bolalar</td><td>B-2419</td><td>2027-12-30</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>87</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Mezim Forte</td><td>B-2421</td><td>2028-01-19</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>4</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Analgin</td><td>B-2422</td><td>2028-01-29</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>36</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr><tr><td>Amlodipin 5 mg</td><td>B-2423</td><td>2028-02-08</td><td><span class="badge rounded-pill text-bg-success">Yaroqli</span></td><td>49</td><td><a class="btn btn-sm btn-danger" href="#w">Hisobdan chiqarish</a></td></tr></tbody></table></div><nav class="mt-3"><ul class="pagination pagination-sm justify-content-center mb-0"><li class="page-item disabled"><a class="page-link" href="#">‹</a></li><li class="page-item active"><a class="page-link" href="#">1</a></li><li class="page-item"><a class="page-link" href="#">2</a></li><li class="page-item"><a class="page-link" href="#">3</a></li><li class="page-item"><a class="page-link" href="#">›</a></li></ul><div class="text-center small text-body-secondary mt-1">Jami: 24 ta</div></nav></div></div>
-<!-- ▲▲▲ {% endblock %} tugashi ▲▲▲ -->
-</main>
-</div>
-</div>
-<!-- ▼ {% block modals %} ▼ -->
-<!-- Modal: #in (CSS :target orqali ochiladi) -->
-<div class="modal" id="in" tabindex="-1"><a class="modal-bd" href="#"></a><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable "><div class="modal-content"><div class="modal-header"><h5 class="modal-title text-primary">Kirim (yangi partiya)</h5><a class="btn-close" href="#"></a></div><div class="modal-body"><div class="row g-3"><div class="col-md-6"><label class="form-label">Dori</label><select class="form-select"><option>Paratsetamol 500 mg</option><option>Ibuprofen 200 mg</option><option>Amoksitsillin 500 mg</option><option>Setirizin 10 mg</option><option>Vitamin C 500 mg</option><option>Omeprazol 20 mg</option><option>Nurofen</option><option>No-Shpa</option><option>Loratadin 10 mg</option><option>Faollashgan ko&#x27;mir</option><option>Azitromitsin 500 mg</option><option>Aspirin Kardio</option><option>Validol</option><option>Strepsils</option><option>Terafly</option><option>Rehidron</option><option>Pantenol spreyi</option><option>Bint 5 sm</option><option>Yod eritmasi</option><option>Multivitamin bolalar</option><option>Suprastin</option><option>Mezim Forte</option><option>Analgin</option><option>Amlodipin 5 mg</option></select></div><div class="col-md-6"><label class="form-label">Ta'minotchi</label><select class="form-select"><option>Dori-Darmon</option><option>Pharmsintez</option><option>Nika Pharm</option><option>Zdorovie Trade</option></select></div><div class="col-md-6"><label class="form-label">Partiya raqami</label><input class="form-control" type="text" value=""></div><div class="col-md-6"><label class="form-label">Miqdor</label><input class="form-control" type="number" value="0"></div><div class="col-md-6"><label class="form-label">Yaroqlilik muddati</label><input class="form-control" type="date" value="2027-12-05"></div><div class="col-md-6"><label class="form-label">Xarid narxi</label><input class="form-control" type="number" value="0"></div></div></div><div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary" href="#">Bekor qilish</a></div></div></div></div>
-<!-- Modal: #w (CSS :target orqali ochiladi) -->
-<div class="modal" id="w" tabindex="-1"><a class="modal-bd" href="#"></a><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm"><div class="modal-content"><div class="modal-header"><h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a></div><div class="modal-body"><p class=mb-0>Partiya hisobdan chiqarilsinmi?</p></div><div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a class="btn btn-outline-secondary" href="#">Bekor qilish</a></div></div></div></div>
-<!-- ▲ {% endblock %} ▲ -->
-</body>
-</html>
+  <div class="modal" id="in" tabindex="-1"><a class="modal-bd" href="#"></a>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable ">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-primary">Kirim (yangi partiya)</h5><a class="btn-close" href="#"></a>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Dori</label><select class="form-select">
+                <option>Paratsetamol 500 mg</option>
+                <option>Ibuprofen 200 mg</option>
+                <option>Amoksitsillin 500 mg</option>
+                <option>Setirizin 10 mg</option>
+                <option>Vitamin C 500 mg</option>
+                <option>Omeprazol 20 mg</option>
+                <option>Nurofen</option>
+                <option>No-Shpa</option>
+                <option>Loratadin 10 mg</option>
+                <option>Faollashgan ko&#x27;mir</option>
+                <option>Azitromitsin 500 mg</option>
+                <option>Aspirin Kardio</option>
+                <option>Validol</option>
+                <option>Strepsils</option>
+                <option>Terafly</option>
+                <option>Rehidron</option>
+                <option>Pantenol spreyi</option>
+                <option>Bint 5 sm</option>
+                <option>Yod eritmasi</option>
+                <option>Multivitamin bolalar</option>
+                <option>Suprastin</option>
+                <option>Mezim Forte</option>
+                <option>Analgin</option>
+                <option>Amlodipin 5 mg</option>
+              </select></div>
+            <div class="col-md-6"><label class="form-label">Ta'minotchi</label><select class="form-select">
+                <option>Dori-Darmon</option>
+                <option>Pharmsintez</option>
+                <option>Nika Pharm</option>
+                <option>Zdorovie Trade</option>
+              </select></div>
+            <div class="col-md-6"><label class="form-label">Partiya raqami</label><input class="form-control"
+                type="text" value=""></div>
+            <div class="col-md-6"><label class="form-label">Miqdor</label><input class="form-control" type="number"
+                value="0"></div>
+            <div class="col-md-6"><label class="form-label">Yaroqlilik muddati</label><input class="form-control"
+                type="date" value="2027-12-05"></div>
+            <div class="col-md-6"><label class="form-label">Xarid narxi</label><input class="form-control" type="number"
+                value="0"></div>
+          </div>
+        </div>
+        <div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary"
+            href="#">Bekor qilish</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="w" tabindex="-1"><a class="modal-bd" href="#"></a>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a>
+        </div>
+        <div class="modal-body">
+          <p class=mb-0>Partiya hisobdan chiqarilsinmi?</p>
+        </div>
+        <div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a
+            class="btn btn-outline-secondary" href="#">Bekor qilish</a></div>
+      </div>
+    </div>
+  </div>
+
+{% endblock content %}
