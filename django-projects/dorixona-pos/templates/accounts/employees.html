@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <input class="form-control" style="max-width:320px" placeholder="Qidirish...">
+    <a class="btn btn-primary ms-auto" href="#add">+ Qo'shish</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ism</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Ish jadvali</th>
+                        <th>Faol</th>
+                        <th>Amal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in employees %}
+                    <tr>
+                        <td>{{ e.full_name }}</td>
+                        <td>{{ e.user.email }}</td>
+                        <td>
+                            <span class="badge rounded-pill text-bg-info">
+                                {{ e.get_role_display }}
+                            </span>
+                        </td>
+                        <td>{{ e.get_work_days_and_times }}</td>
+                        <td>
+                            {% if e.user.is_active %}
+                            <span class="badge rounded-pill text-bg-success">Ha</span>
+                            {% else %}
+                            <span class="badge rounded-pill text-bg-secondary">Yo'q</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary edit-btn" href="#edit"
+                                data-update-url="{% url 'accounts:employee_update' e.pk %}"
+                                data-full-name="{{ e.full_name }}" data-email="{{ e.user.email }}"
+                                data-role="{{ e.role }}"
+                                data-is-active="{% if e.user.is_active %}true{% else %}false{% endif %}"
+                                data-shift-start="{{ e.shift_start|time:'H:i' }}"
+                                data-shift-end="{{ e.shift_end|time:'H:i' }}"
+                                data-work-days="{% for d in e.work_days.all %}{{ d.pk }}{% if not forloop.last %},{% endif %}{% endfor %}">
+                                Tahrirlash
+                            </a>
+                            <a class="btn btn-sm btn-danger delete-btn" href="#del"
+                                data-delete-url="{% url 'accounts:employee_delete' e.pk %}">
+                                O'chirish
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Qo'shish modali -->
+<div class="modal" id="add" tabindex="-1">
+    <a class="modal-bd" href="#"></a>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+        <form method="post" action="{% url 'accounts:employee_create' %}" class="modal-content">
+            {% csrf_token %}
+            <div class="modal-header">
+                <h5 class="modal-title text-primary">Yangi xodim</h5>
+                <a class="btn-close" href="#"></a>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Ism-familiya</label>
+                        <input class="form-control" type="text" name="full_name" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" type="email" name="email" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Parol (kamida 6 belgi)</label>
+                        <input class="form-control" type="password" name="password" minlength="6" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Rol</label>
+                        <select class="form-select" name="role">
+                            {% for code, label in roles %}
+                            <option value="{{ code }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Faol</label>
+                        <select class="form-select" name="is_active">
+                            <option value="true" selected>ha</option>
+                            <option value="false">yo'q</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Smena boshlanishi</label>
+                        <input class="form-control" type="time" name="shift_start" value="09:00">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Smena tugashi</label>
+                        <input class="form-control" type="time" name="shift_end" value="18:00">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label d-block">Ish kunlari</label>
+                        {% for day in work_days %}
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="work_days" value="{{ day.code }}"
+                                id="add_day_{{ day.code }}">
+                            <label class="form-check-label" for="add_day_{{ day.code }}">{{ day.name }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Saqlash</button>
+                <a class="btn btn-outline-secondary" href="#">Bekor qilish</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Tahrirlash modali -->
+<div class="modal" id="edit" tabindex="-1">
+    <a class="modal-bd" href="#"></a>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+        <form method="post" id="editForm" action="" class="modal-content">
+            {% csrf_token %}
+            <div class="modal-header">
+                <h5 class="modal-title text-primary">Xodimni tahrirlash</h5>
+                <a class="btn-close" href="#"></a>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Ism-familiya</label>
+                        <input class="form-control" type="text" name="full_name" id="edit_full_name" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" type="email" name="email" id="edit_email" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Yangi parol (ixtiyoriy, kamida 6 belgi)</label>
+                        <input class="form-control" type="password" name="password" id="edit_password" minlength="6">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Rol</label>
+                        <select class="form-select" name="role" id="edit_role">
+                            {% for code, label in roles %}
+                            <option value="{{ code }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Faol</label>
+                        <select class="form-select" name="is_active" id="edit_is_active">
+                            <option value="true">ha</option>
+                            <option value="false">yo'q</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Smena boshlanishi</label>
+                        <input class="form-control" type="time" name="shift_start" id="edit_shift_start">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Smena tugashi</label>
+                        <input class="form-control" type="time" name="shift_end" id="edit_shift_end">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label d-block">Ish kunlari</label>
+                        {% for day in work_days %}
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input edit-day-cb" type="checkbox" name="work_days"
+                                value="{{ day.pk }}" id="edit_day_{{ day.pk }}">
+                            <label class="form-check-label" for="edit_day_{{ day.code }}">{{ day.name }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Saqlash</button>
+                <a class="btn btn-outline-secondary" href="#">Bekor qilish</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- O'chirish modali -->
+<div class="modal" id="del" tabindex="-1">
+    <a class="modal-bd" href="#"></a>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
+        <form method="post" id="deleteForm" action="" class="modal-content">
+            {% csrf_token %}
+            <div class="modal-header">
+                <h5 class="modal-title text-primary">Tasdiqlash</h5>
+                <a class="btn-close" href="#"></a>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">O'chirishni tasdiqlaysizmi?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-danger">Ha, tasdiqlayman</button>
+                <a class="btn btn-outline-secondary" href="#">Bekor qilish</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll(".edit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const form = document.getElementById("editForm");
+            form.action = btn.dataset.updateUrl;
+            document.getElementById("edit_full_name").value = btn.dataset.fullName || "";
+            document.getElementById("edit_email").value = btn.dataset.email || "";
+            document.getElementById("edit_password").value = "";
+            document.getElementById("edit_role").value = btn.dataset.role || "";
+            document.getElementById("edit_is_active").value = btn.dataset.isActive || "true";
+            document.getElementById("edit_shift_start").value = btn.dataset.shiftStart || "09:00";
+            document.getElementById("edit_shift_end").value = btn.dataset.shiftEnd || "18:00";
+
+            const selectedDays = (btn.dataset.workDays || "").split(",").filter(Boolean);
+            document.querySelectorAll(".edit-day-cb").forEach((cb) => {
+                cb.checked = selectedDays.includes(cb.value);
+            });
+        });
+    });
+
+    document.querySelectorAll(".delete-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            document.getElementById("deleteForm").action = btn.dataset.deleteUrl;
+        });
+    });
+</script>
+{% endblock content %}

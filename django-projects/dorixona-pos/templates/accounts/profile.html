@@ -1,176 +1,118 @@
-<!doctype html>
-<html lang="uz">
+{% extends 'base.html' %}
+{% block content %}
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <!-- Django: {% load static %} -->
-    <title>Profil — MediCore Dorixona</title>
-    <link rel="stylesheet" href="static/css/bootstrap.min.css">
-    <link rel="stylesheet" href="static/css/medicore.css">
-</head>
-
-<body>
-    <input type="checkbox" id="nav-toggle" class="d-none">
-    <div class="app">
-
-        <!-- ===== SIDEBAR  (Django: {% include "partials/sidebar.html" %}) ===== -->
-        <aside class="sidebar d-flex flex-column p-3">
-            <div class="brand mb-3 px-2">MediCore</div>
-            <ul class="nav nav-pills flex-column gap-1">
-                <li class="nav-item"><a class="nav-link" href="dashboard.html">Bosh sahifa</a></li>
-                <li class="nav-item"><a class="nav-link" href="pos.html">Sotuv (kassa)</a></li>
-                <li class="nav-item"><a class="nav-link" href="medicines.html">Dorilar</a></li>
-                <li class="nav-item"><a class="nav-link" href="categories.html">Kategoriyalar</a></li>
-                <li class="nav-item"><a class="nav-link" href="inventory.html">Ombor</a></li>
-                <li class="nav-item"><a class="nav-link" href="moves.html">Harakatlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="suppliers.html">Ta'minotchilar</a></li>
-                <li class="nav-item"><a class="nav-link" href="sales.html">Sotuvlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="returns.html">Qaytarishlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="customers.html">Mijozlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="expenses.html">Xarajatlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="reports.html">Hisobotlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="employees.html">Xodimlar</a></li>
-                <li class="nav-item"><a class="nav-link" href="audit.html">Jurnal</a></li>
-                <li class="nav-item"><a class="nav-link active" href="profile.html">Profil</a></li>
-                <li class="nav-item"><a class="nav-link" href="settings.html">Sozlamalar</a></li>
-            </ul>
-        </aside>
-
-        <div class="content">
-            <!-- ===== TOPBAR  (Django: {% include "partials/topbar.html" %}) ===== -->
-            <header class="navbar bg-white border-bottom px-3 px-lg-4 py-2">
-                <div class="d-flex align-items-center gap-2">
-                    <label for="nav-toggle" class="btn btn-outline-primary btn-sm d-lg-none">☰</label>
-                    <h1 class="h5 mb-0 text-primary">Profil</h1>
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 ">
+            <div class="card-header bg-white fw-semibold text-primary">Umumiy ma'lumotlar</div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 ">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Maydon</th>
+                                <th>Qiymat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ism</td>
+                                <td>{{employee_profile.full_name}}</td>
+                            </tr>
+                            <tr>
+                                <td>Email</td>
+                                <td>{{request.user.email}}</td>
+                            </tr>
+                            <tr>
+                                <td>Rol</td>
+                                <td>{{employee_profile.role}}</td>
+                            </tr>
+                            <tr>
+                                <td>Ish jadvali</td>
+                                <td>{{employee_profile.get_work_days_and_times}}</td>
+                            </tr>
+                            <tr>
+                                <td>Holat</td>
+                                <td>
+                                    <span class="badge rounded-pill text-bg-success">
+                                        {% if employee_profile.is_active %}
+                                        Faol
+                                        {% else %}
+                                        Nafaol
+                                        {% endif %}
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="d-flex align-items-center gap-2">
-                    <a class="text-decoration-none" href="profile.html">Aziza Karimova</a>
-                    <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Admin</span>
-                    <a class="btn btn-outline-primary btn-sm" href="login.html">Chiqish</a>
-                </div>
-            </header>
-
-            <main class="p-3 p-lg-4">
-                <!-- ▼▼▼ {% block content %} boshlanishi ▼▼▼ -->
+                <h6 class="mt-4 text-primary">Parolni o'zgartirish</h6>
                 <div class="row g-3">
-                    <div class="col-lg-6">
-                        <div class="card shadow-sm border-0 ">
-                            <div class="card-header bg-white fw-semibold text-primary">Umumiy ma'lumotlar</div>
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table class="table table-hover align-middle mb-0 ">
-                                        <thead class="table-light">
-                                            <tr>
-                                                <th>Maydon</th>
-                                                <th>Qiymat</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>Ism</td>
-                                                <td>Aziza Karimova</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Email</td>
-                                                <td>admin@medicore.uz</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Rol</td>
-                                                <td>Admin</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Ish jadvali</td>
-                                                <td>Du Se Ch Pa Ju · 09:00–18:00</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Holat</td>
-                                                <td><span class="badge rounded-pill text-bg-success">Faol</span></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <h6 class="mt-4 text-primary">Parolni o'zgartirish</h6>
-                                <div class="row g-3">
-                                    <div class="col-md-6"><label class="form-label">Joriy parol</label><input
-                                            class="form-control" type="password"></div>
-                                    <div class="col-md-6"><label class="form-label">Yangi parol</label><input
-                                            class="form-control" type="password"></div>
-                                    <div class="col-12"><a class="btn btn-primary" href="#">Parolni yangilash</a></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="card shadow-sm border-0 ">
-                            <div class="card-header bg-white fw-semibold text-primary">Smena statistikasi</div>
-                            <div class="card-body">
-                                <div class="row g-3">
-                                    <div class="col-6">
-                                        <div
-                                            class="card border-0 border-start border-4 border-primary bg-body-tertiary">
-                                            <div class="card-body py-2">
-                                                <div class="small text-body-secondary">Bugungi sotuvlar</div>
-                                                <div class="fw-bold">2 ta · 45 500 so'm</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div
-                                            class="card border-0 border-start border-4 border-primary bg-body-tertiary">
-                                            <div class="card-body py-2">
-                                                <div class="small text-body-secondary">Oxirgi 7 kun</div>
-                                                <div class="fw-bold">14 ta · 825 100 so'm</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div
-                                            class="card border-0 border-start border-4 border-primary bg-body-tertiary">
-                                            <div class="card-body py-2">
-                                                <div class="small text-body-secondary">Jami sotuvlar</div>
-                                                <div class="fw-bold">14 ta · 825 100 so'm</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div
-                                            class="card border-0 border-start border-4 border-primary bg-body-tertiary">
-                                            <div class="card-body py-2">
-                                                <div class="small text-body-secondary">O'rtacha chek</div>
-                                                <div class="fw-bold">58 936 so'm</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div
-                                            class="card border-0 border-start border-4 border-primary bg-body-tertiary">
-                                            <div class="card-body py-2">
-                                                <div class="small text-body-secondary">Qaytarishlar</div>
-                                                <div class="fw-bold">2 ta</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div
-                                            class="card border-0 border-start border-4 border-primary bg-body-tertiary">
-                                            <div class="card-body py-2">
-                                                <div class="small text-body-secondary">Bugungi smena</div>
-                                                <div class="fw-bold">Ish kuni · 09:00–18:00</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="col-md-6"><label class="form-label">Joriy parol</label><input class="form-control"
+                            type="password"></div>
+                    <div class="col-md-6"><label class="form-label">Yangi parol</label><input class="form-control"
+                            type="password"></div>
+                    <div class="col-12"><a class="btn btn-primary" href="#">Parolni yangilash</a></div>
                 </div>
-                <!-- ▲▲▲ {% endblock %} tugashi ▲▲▲ -->
-            </main>
+            </div>
         </div>
     </div>
-    <!-- ▼ {% block modals %} ▼ -->
-    <!-- ▲ {% endblock %} ▲ -->
-</body>
-
-</html>
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 ">
+            <div class="card-header bg-white fw-semibold text-primary">Smena statistikasi</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
+                            <div class="card-body py-2">
+                                <div class="small text-body-secondary">Bugungi sotuvlar</div>
+                                <div class="fw-bold">2 ta · 45 500 so'm</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
+                            <div class="card-body py-2">
+                                <div class="small text-body-secondary">Oxirgi 7 kun</div>
+                                <div class="fw-bold">14 ta · 825 100 so'm</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
+                            <div class="card-body py-2">
+                                <div class="small text-body-secondary">Jami sotuvlar</div>
+                                <div class="fw-bold">14 ta · 825 100 so'm</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
+                            <div class="card-body py-2">
+                                <div class="small text-body-secondary">O'rtacha chek</div>
+                                <div class="fw-bold">58 936 so'm</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
+                            <div class="card-body py-2">
+                                <div class="small text-body-secondary">Qaytarishlar</div>
+                                <div class="fw-bold">2 ta</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
+                            <div class="card-body py-2">
+                                <div class="small text-body-secondary">Bugungi smena</div>
+                                <div class="fw-bold">Ish kuni · 09:00–18:00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

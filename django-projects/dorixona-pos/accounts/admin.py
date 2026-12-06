@@ -1,7 +1,6 @@
 from django.contrib import admin
 
-from . import models
+from .models import EmployeeProfile, WorkDay
 
-admin.site.register(models.WorkSchedule)
-admin.site.register(models.WorkTime)
-admin.site.register(models.Profile)
+admin.site.register(WorkDay)
+admin.site.register(EmployeeProfile)
