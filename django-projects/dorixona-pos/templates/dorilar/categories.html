@@ -22,7 +22,7 @@
                     {% for ctg in category %}
                     <tr>
                         <td>{{ ctg.name }}</td>
-                        <td>{{ ctg.drugs_count|default:0 }}</td>
+                        <td>{{ ctg.dorilar.count|default:0 }}</td>
                         <td>
                             <a class="btn btn-sm btn-outline-primary edit-ctg-btn" href="#edit"
                                 data-update-url="{% url 'dorilar:category_update' ctg.pk %}" data-name="{{ ctg.name }}">

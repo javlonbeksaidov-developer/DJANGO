@@ -66,10 +66,6 @@
                     <a class="nav-link {% if current_ns == 'accounts' and current_url == 'profile' %}active{% endif %}"
                         href="{% url 'accounts:profile' %}">Profil</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link {% if current_ns == 'main' and current_url == 'setting' %}active{% endif %}"
-                        href="{% url 'main:setting' %}">Sozlamalar</a>
-                </li>
             </ul>
             {% endwith %}
         </aside>
