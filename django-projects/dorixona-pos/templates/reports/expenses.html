@@ -1,12 +1,17 @@
 {% extends 'base.html' %}
 {% block page_title %}Xarajatlar{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap gap-2 mb-3"><input class="form-control" style="max-width:320px"
-    placeholder="Qidirish..."><a class='btn btn-primary ms-auto' href='#add'>+ Qo'shish</a></div>
-<div class="card shadow-sm border-0 ">
+<form method="get" class="d-flex flex-wrap gap-2 mb-3">
+  <input type="search" name="q" value="{{ search_query }}" class="form-control" style="max-width:320px"
+    placeholder="Qidirish...">
+  <button type="submit" class="btn btn-outline-primary">Qidirish</button>
+  <a class="btn btn-primary ms-auto" href="#add">+ Qo'shish</a>
+</form>
+
+<div class="card shadow-sm border-0">
   <div class="card-body">
     <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0 ">
+      <table class="table table-hover align-middle mb-0">
         <thead class="table-light">
           <tr>
             <th>Nomi</th>
@@ -17,98 +22,126 @@
           </tr>
         </thead>
         <tbody>
+          {% for exp in expenses %}
           <tr>
-            <td>Ijara</td>
-            <td>2 500 000 so'm</td>
-            <td>2026-12-05</td>
-            <td></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
-                href="#del">O'chirish</a></td>
+            <td>{{ exp.name }}</td>
+            <td>{{ exp.summa }} so'm</td>
+            <td>{{ exp.date|date:"Y-m-d" }}</td>
+            <td>{{ exp.description }}</td>
+            <td class="text-nowrap">
+              <a class="btn btn-sm btn-outline-primary" href="#edit-{{ exp.pk }}">Tahrirlash</a>
+              <a class="btn btn-sm btn-danger" href="#del-{{ exp.pk }}">O'chirish</a>
+            </td>
           </tr>
+          {% empty %}
           <tr>
-            <td>Kommunal</td>
-            <td>640 000 so'm</td>
-            <td>2026-12-04</td>
-            <td></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
-                href="#del">O'chirish</a></td>
+            <td colspan="5" class="text-center text-body-secondary py-4">
+              Xarajatlar topilmadi.
+            </td>
           </tr>
-          <tr>
-            <td>Transport</td>
-            <td>180 000 so'm</td>
-            <td>2026-12-03</td>
-            <td></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
-                href="#del">O'chirish</a></td>
-          </tr>
+          {% endfor %}
         </tbody>
       </table>
     </div>
   </div>
 </div>
 
-<!-- Modal: #add (CSS :target orqali ochiladi) -->
-<div class="modal" id="add" tabindex="-1"><a class="modal-bd" href="#"></a>
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable ">
-    <div class="modal-content">
+<!-- Modal: #add -->
+<div class="modal" id="add" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <form method="post" action="{% url 'reports:create' %}" class="modal-content">
+      {% csrf_token %}
       <div class="modal-header">
-        <h5 class="modal-title text-primary">Yangi xarajat</h5><a class="btn-close" href="#"></a>
+        <h5 class="modal-title text-primary">Yangi xarajat</h5>
+        <a class="btn-close" href="#"></a>
       </div>
       <div class="modal-body">
         <div class="row g-3">
-          <div class="col-md-6"><label class="form-label">Xarajat nomi</label><input class="form-control" type="text"
-              value=""></div>
-          <div class="col-md-6"><label class="form-label">Summa</label><input class="form-control" type="number"
-              value="0"></div>
-          <div class="col-md-6"><label class="form-label">Sana</label><input class="form-control" type="date"
-              value="2026-12-05"></div>
-          <div class="col-md-6"><label class="form-label">Izoh</label><input class="form-control" type="text" value="">
+          <div class="col-md-6">
+            <label class="form-label">Xarajat nomi</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Summa</label>
+            <input type="number" step="0.01" min="0" name="summa" class="form-control" value="0" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Sana</label>
+            <input type="date" name="date" class="form-control" value="{{ today }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Izoh</label>
+            <input type="text" name="description" class="form-control">
           </div>
         </div>
       </div>
-      <div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary"
-          href="#">Bekor qilish</a></div>
-    </div>
-  </div>
-</div>
-<!-- Modal: #edit (CSS :target orqali ochiladi) -->
-<div class="modal" id="edit" tabindex="-1"><a class="modal-bd" href="#"></a>
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable ">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title text-primary">Xarajatni tahrirlash</h5><a class="btn-close" href="#"></a>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Saqlash</button>
+        <a class="btn btn-outline-secondary" href="#">Bekor qilish</a>
       </div>
-      <div class="modal-body">
-        <div class="row g-3">
-          <div class="col-md-6"><label class="form-label">Xarajat nomi</label><input class="form-control" type="text"
-              value="Ijara"></div>
-          <div class="col-md-6"><label class="form-label">Summa</label><input class="form-control" type="number"
-              value="2500000"></div>
-          <div class="col-md-6"><label class="form-label">Sana</label><input class="form-control" type="date"
-              value="2026-12-05"></div>
-          <div class="col-md-6"><label class="form-label">Izoh</label><input class="form-control" type="text" value="">
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary"
-          href="#">Bekor qilish</a></div>
-    </div>
-  </div>
-</div>
-<!-- Modal: #del (CSS :target orqali ochiladi) -->
-<div class="modal" id="del" tabindex="-1"><a class="modal-bd" href="#"></a>
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a>
-      </div>
-      <div class="modal-body">
-        <p class=mb-0>O'chirishni tasdiqlaysizmi?</p>
-      </div>
-      <div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a
-          class="btn btn-outline-secondary" href="#">Bekor qilish</a></div>
-    </div>
+    </form>
   </div>
 </div>
 
+{% for exp in expenses %}
+<!-- Modal: #edit-{{ exp.pk }} -->
+<div class="modal" id="edit-{{ exp.pk }}" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <form method="post" action="{% url 'reports:update' exp.pk %}" class="modal-content">
+      {% csrf_token %}
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Xarajatni tahrirlash</h5>
+        <a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Xarajat nomi</label>
+            <input type="text" name="name" class="form-control" value="{{ exp.name }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Summa</label>
+            <input type="number" step="0.01" min="0" name="summa" class="form-control" value="{{ exp.summa }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Sana</label>
+            <input type="date" name="date" class="form-control" value="{{ exp.date|date:'Y-m-d' }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Izoh</label>
+            <input type="text" name="description" class="form-control" value="{{ exp.description }}">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Saqlash</button>
+        <a class="btn btn-outline-secondary" href="#">Bekor qilish</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: #del-{{ exp.pk }} -->
+<div class="modal" id="del-{{ exp.pk }}" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
+    <form method="post" action="{% url 'reports:delete' exp.pk %}" class="modal-content">
+      {% csrf_token %}
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Tasdiqlash</h5>
+        <a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">"{{ exp.name }}" xarajati o'chirilsinmi?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-danger">Ha, tasdiqlayman</button>
+        <a class="btn btn-outline-secondary" href="#">Bekor qilish</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
 {% endblock content %}

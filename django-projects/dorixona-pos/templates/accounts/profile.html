@@ -4,11 +4,11 @@
 
 <div class="row g-3">
     <div class="col-lg-6">
-        <div class="card shadow-sm border-0 ">
+        <div class="card shadow-sm border-0">
             <div class="card-header bg-white fw-semibold text-primary">Umumiy ma'lumotlar</div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0 ">
+                    <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
                                 <th>Maydon</th>
@@ -18,48 +18,55 @@
                         <tbody>
                             <tr>
                                 <td>Ism</td>
-                                <td>{{employee_profile.full_name}}</td>
+                                <td>{{ employee_profile.full_name|default:request.user.get_full_name|default:request.user.username }}</td>
                             </tr>
                             <tr>
                                 <td>Email</td>
-                                <td>{{request.user.email}}</td>
+                                <td>{{ request.user.email }}</td>
                             </tr>
                             <tr>
                                 <td>Rol</td>
-                                <td>{{employee_profile.role}}</td>
+                                <td>{{ employee_profile.get_role_display|default:"-" }}</td>
                             </tr>
                             <tr>
                                 <td>Ish jadvali</td>
-                                <td>{{employee_profile.get_work_days_and_times}}</td>
+                                <td>{{ employee_profile.get_work_days_and_times|default:"-" }}</td>
                             </tr>
                             <tr>
                                 <td>Holat</td>
                                 <td>
-                                    <span class="badge rounded-pill text-bg-success">
-                                        {% if employee_profile.is_active %}
-                                        Faol
-                                        {% else %}
-                                        Nafaol
-                                        {% endif %}
-                                    </span>
+                                    {% if employee_profile.is_active %}
+                                    <span class="badge rounded-pill text-bg-success">Faol</span>
+                                    {% else %}
+                                    <span class="badge rounded-pill text-bg-secondary">Nafaol</span>
+                                    {% endif %}
                                 </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+
                 <h6 class="mt-4 text-primary">Parolni o'zgartirish</h6>
-                <div class="row g-3">
-                    <div class="col-md-6"><label class="form-label">Joriy parol</label><input class="form-control"
-                            type="password"></div>
-                    <div class="col-md-6"><label class="form-label">Yangi parol</label><input class="form-control"
-                            type="password"></div>
-                    <div class="col-12"><a class="btn btn-primary" href="#">Parolni yangilash</a></div>
-                </div>
+                <form method="post" class="row g-3">
+                    {% csrf_token %}
+                    <div class="col-md-6">
+                        <label class="form-label">Joriy parol</label>
+                        <input name="current_password" class="form-control" type="password" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Yangi parol</label>
+                        <input name="new_password" class="form-control" type="password" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Parolni yangilash</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
+
     <div class="col-lg-6">
-        <div class="card shadow-sm border-0 ">
+        <div class="card shadow-sm border-0">
             <div class="card-header bg-white fw-semibold text-primary">Smena statistikasi</div>
             <div class="card-body">
                 <div class="row g-3">
@@ -67,7 +74,7 @@
                         <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
                             <div class="card-body py-2">
                                 <div class="small text-body-secondary">Bugungi sotuvlar</div>
-                                <div class="fw-bold">2 ta · 45 500 so'm</div>
+                                <div class="fw-bold">{{ stats.today_count }} ta · {{ stats.today_total }} so'm</div>
                             </div>
                         </div>
                     </div>
@@ -75,7 +82,7 @@
                         <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
                             <div class="card-body py-2">
                                 <div class="small text-body-secondary">Oxirgi 7 kun</div>
-                                <div class="fw-bold">14 ta · 825 100 so'm</div>
+                                <div class="fw-bold">{{ stats.week_count }} ta · {{ stats.week_total }} so'm</div>
                             </div>
                         </div>
                     </div>
@@ -83,7 +90,7 @@
                         <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
                             <div class="card-body py-2">
                                 <div class="small text-body-secondary">Jami sotuvlar</div>
-                                <div class="fw-bold">14 ta · 825 100 so'm</div>
+                                <div class="fw-bold">{{ stats.all_count }} ta · {{ stats.all_total }} so'm</div>
                             </div>
                         </div>
                     </div>
@@ -91,7 +98,7 @@
                         <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
                             <div class="card-body py-2">
                                 <div class="small text-body-secondary">O'rtacha chek</div>
-                                <div class="fw-bold">58 936 so'm</div>
+                                <div class="fw-bold">{{ stats.avg_check }} so'm</div>
                             </div>
                         </div>
                     </div>
@@ -99,7 +106,7 @@
                         <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
                             <div class="card-body py-2">
                                 <div class="small text-body-secondary">Qaytarishlar</div>
-                                <div class="fw-bold">2 ta</div>
+                                <div class="fw-bold">{{ stats.returns_count }} ta</div>
                             </div>
                         </div>
                     </div>
@@ -107,7 +114,7 @@
                         <div class="card border-0 border-start border-4 border-primary bg-body-tertiary">
                             <div class="card-body py-2">
                                 <div class="small text-body-secondary">Bugungi smena</div>
-                                <div class="fw-bold">Ish kuni · 09:00–18:00</div>
+                                <div class="fw-bold">{{ stats.today_shift }}</div>
                             </div>
                         </div>
                     </div>

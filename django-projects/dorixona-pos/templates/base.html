@@ -59,10 +59,6 @@
                         href="{% url 'accounts:employee' %}">Xodimlar</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {% if current_ns == 'reports' and current_url == 'audit' %}active{% endif %}"
-                        href="{% url 'reports:audit' %}">Jurnal</a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link {% if current_ns == 'accounts' and current_url == 'profile' %}active{% endif %}"
                         href="{% url 'accounts:profile' %}">Profil</a>
                 </li>

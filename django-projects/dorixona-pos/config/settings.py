@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "dorilar",
     "pos",
     "inventory",
+    "reports",
 ]
 
 MIDDLEWARE = [

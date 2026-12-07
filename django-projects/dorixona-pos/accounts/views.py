@@ -1,12 +1,15 @@
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
+from decimal import Decimal
 
 from django.contrib import messages
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, update_session_auth_hash
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
 from django.db import transaction
+from django.db.models import Avg, Count, Sum
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
+from django.utils import timezone
 from django.views import View
 from django.views.generic import (
     DeleteView,
@@ -15,8 +18,10 @@ from django.views.generic import (
     UpdateView,
 )
 
+from pos.models import Return, Sale
+
 from .forms import SimpleLoginForm
-from .models import EmployeeProfile, RoleChoices, WorkDay
+from .models import EmployeeProfile, RoleChoices, WeekdayChoices, WorkDay
 
 
 class Employees(LoginRequiredMixin, ListView):
@@ -180,14 +185,105 @@ class EmployeeDelete(LoginRequiredMixin, DeleteView):
 class ProfileView(LoginRequiredMixin, TemplateView):
     template_name = "accounts/profile.html"
 
+    def post(self, request, *args, **kwargs):
+        current_password = request.POST.get("current_password", "")
+        new_password = request.POST.get("new_password", "")
+
+        if not request.user.check_password(current_password):
+            messages.error(request, "Joriy parol noto‘g‘ri kiritildi.")
+            return redirect("accounts:profile")
+
+        if len(new_password) < 6:
+            messages.warning(
+                request, "Yangi parol kamida 6 ta belgidan iborat bo‘lishi kerak."
+            )
+            return redirect("accounts:profile")
+
+        request.user.set_password(new_password)
+        request.user.save(update_fields=["password"])
+        update_session_auth_hash(request, request.user)
+
+        messages.success(request, "Parol muvaffaqiyatli yangilandi.")
+        return redirect("accounts:profile")
+
+    def get_today_shift_text(self, employee_profile, today):
+        if not employee_profile:
+            return "Belgilanmagan"
+
+        weekday_codes = [
+            WeekdayChoices.MON,
+            WeekdayChoices.TUE,
+            WeekdayChoices.WED,
+            WeekdayChoices.THU,
+            WeekdayChoices.FRI,
+            WeekdayChoices.SAT,
+            WeekdayChoices.SUN,
+        ]
+        today_code = weekday_codes[today.weekday()]
+        is_work_day = employee_profile.work_days.filter(code=today_code).exists()
+
+        if not is_work_day:
+            return "Dam olish kuni"
+
+        start = (
+            employee_profile.shift_start.strftime("%H:%M")
+            if employee_profile.shift_start
+            else ""
+        )
+        end = (
+            employee_profile.shift_end.strftime("%H:%M")
+            if employee_profile.shift_end
+            else ""
+        )
+        if start and end:
+            return f"Ish kuni · {start}–{end}"
+        return "Ish kuni"
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["employee_profile"] = (
+        user = self.request.user
+
+        employee_profile = (
             EmployeeProfile.objects.select_related("user")
             .prefetch_related("work_days")
-            .filter(user=self.request.user)
+            .filter(user=user)
             .first()
         )
+        context["employee_profile"] = employee_profile
+
+        today = timezone.localdate()
+        week_ago = today - timedelta(days=6)
+
+        user_sales = Sale.objects.filter(receipt__cashier=user)
+
+        today_stats = user_sales.filter(created_at__date=today).aggregate(
+            count=Count("id"),
+            total=Sum("total_price"),
+        )
+        week_stats = user_sales.filter(
+            created_at__date__range=(week_ago, today)
+        ).aggregate(
+            count=Count("id"),
+            total=Sum("total_price"),
+        )
+        all_stats = user_sales.aggregate(
+            count=Count("id"),
+            total=Sum("total_price"),
+            avg=Avg("total_price"),
+        )
+        returns_count = Return.objects.filter(return_cashier=user).count()
+
+        context["stats"] = {
+            "today_count": today_stats["count"] or 0,
+            "today_total": today_stats["total"] or Decimal("0.00"),
+            "week_count": week_stats["count"] or 0,
+            "week_total": week_stats["total"] or Decimal("0.00"),
+            "all_count": all_stats["count"] or 0,
+            "all_total": all_stats["total"] or Decimal("0.00"),
+            "avg_check": (all_stats["avg"] or Decimal("0.00")).quantize(Decimal(1)),
+            "returns_count": returns_count,
+            "today_shift": self.get_today_shift_text(employee_profile, today),
+        }
         return context
 
 

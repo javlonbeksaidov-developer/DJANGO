@@ -1,19 +1,33 @@
 {% extends 'base.html' %}
 {% block page_title %}Hisobotlar{% endblock %}
 {% block content %}
-<div class="row g-2 mb-3 align-items-end">
-  <div class="col-auto"><label class="form-label">Dan</label><input class="form-control" type="date" value="2026-11-29">
+<form method="get" id="reportFilterForm" class="row g-2 mb-3 align-items-end">
+  <div class="col-auto">
+    <label class="form-label">Dan</label>
+    <input type="date" name="start" value="{{ start_date }}" class="form-control"
+      onchange="document.getElementById('reportFilterForm').submit()">
   </div>
-  <div class="col-auto"><label class="form-label">Gacha</label><input class="form-control" type="date"
-      value="2026-12-05"></div>
-  <div class="col-auto"><a class="btn btn-outline-primary" href="#">CSV</a></div>
-</div>
+  <div class="col-auto">
+    <label class="form-label">Gacha</label>
+    <input type="date" name="end" value="{{ end_date }}" class="form-control"
+      onchange="document.getElementById('reportFilterForm').submit()">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Ko‘rish</button>
+  </div>
+  <div class="col-auto">
+    <a class="btn btn-outline-primary" href="?start={{ start_date }}&end={{ end_date }}&export=csv">
+      CSV
+    </a>
+  </div>
+</form>
+
 <div class="row g-3 mb-3">
   <div class="col-6 col-xl-3">
     <div class="card shadow-sm border-0 border-start border-4 border-success h-100">
       <div class="card-body py-3">
         <div class="text-body-secondary small">Tushum</div>
-        <div class="fs-5 fw-bold">825 100 so'm</div>
+        <div class="fs-5 fw-bold">{{ total_revenue }} so'm</div>
       </div>
     </div>
   </div>
@@ -21,7 +35,7 @@
     <div class="card shadow-sm border-0 border-start border-4 border-primary h-100">
       <div class="card-body py-3">
         <div class="text-body-secondary small">Tannarx</div>
-        <div class="fs-5 fw-bold">577 570 so'm</div>
+        <div class="fs-5 fw-bold">{{ total_cost }} so'm</div>
       </div>
     </div>
   </div>
@@ -29,23 +43,25 @@
     <div class="card shadow-sm border-0 border-start border-4 border-warning h-100">
       <div class="card-body py-3">
         <div class="text-body-secondary small">Xarajat</div>
-        <div class="fs-5 fw-bold">3 320 000 so'm</div>
+        <div class="fs-5 fw-bold">{{ total_expense }} so'm</div>
       </div>
     </div>
   </div>
   <div class="col-6 col-xl-3">
-    <div class="card shadow-sm border-0 border-start border-4 border-danger h-100">
+    <div
+      class="card shadow-sm border-0 border-start border-4 {% if net_profit >= 0 %}border-success{% else %}border-danger{% endif %} h-100">
       <div class="card-body py-3">
         <div class="text-body-secondary small">Sof foyda</div>
-        <div class="fs-5 fw-bold">-3 072 470 so'm</div>
+        <div class="fs-5 fw-bold">{{ net_profit }} so'm</div>
       </div>
     </div>
   </div>
 </div>
-<div class="card shadow-sm border-0 ">
+
+<div class="card shadow-sm border-0">
   <div class="card-body">
     <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0 ">
+      <table class="table table-hover align-middle mb-0">
         <thead class="table-light">
           <tr>
             <th>Sana</th>
@@ -57,66 +73,30 @@
           </tr>
         </thead>
         <tbody>
+          {% for row in rows %}
           <tr>
-            <td>2026-12-05</td>
-            <td>2</td>
-            <td>45 500 so'm</td>
-            <td>31 850 so'm</td>
-            <td>2 500 000 so'm</td>
-            <td><span class="badge rounded-pill text-bg-danger">-2 486 350 so'm</span></td>
+            <td>{{ row.date|date:"Y-m-d" }}</td>
+            <td>{{ row.receipts }}</td>
+            <td>{{ row.revenue }} so'm</td>
+            <td>{{ row.cost }} so'm</td>
+            <td>{{ row.expense }} so'm</td>
+            <td>
+              {% if row.profit < 0 %} <span class="badge rounded-pill text-bg-danger">{{ row.profit }} so'm</span>
+                {% else %}
+                <span class="badge rounded-pill text-bg-success">{{ row.profit }} so'm</span>
+                {% endif %}
+            </td>
           </tr>
+          {% empty %}
           <tr>
-            <td>2026-12-04</td>
-            <td>2</td>
-            <td>121 600 so'm</td>
-            <td>85 120 so'm</td>
-            <td>640 000 so'm</td>
-            <td><span class="badge rounded-pill text-bg-danger">-603 520 so'm</span></td>
+            <td colspan="6" class="text-center text-body-secondary py-4">
+              Tanlangan sana oralig‘ida ma’lumot topilmadi.
+            </td>
           </tr>
-          <tr>
-            <td>2026-12-03</td>
-            <td>2</td>
-            <td>119 000 so'm</td>
-            <td>83 300 so'm</td>
-            <td>180 000 so'm</td>
-            <td><span class="badge rounded-pill text-bg-danger">-144 300 so'm</span></td>
-          </tr>
-          <tr>
-            <td>2026-12-02</td>
-            <td>2</td>
-            <td>77 500 so'm</td>
-            <td>54 250 so'm</td>
-            <td>0 so'm</td>
-            <td>23 250 so'm</td>
-          </tr>
-          <tr>
-            <td>2026-12-01</td>
-            <td>2</td>
-            <td>232 000 so'm</td>
-            <td>162 400 so'm</td>
-            <td>0 so'm</td>
-            <td>69 600 so'm</td>
-          </tr>
-          <tr>
-            <td>2026-11-30</td>
-            <td>2</td>
-            <td>120 500 so'm</td>
-            <td>84 350 so'm</td>
-            <td>0 so'm</td>
-            <td>36 150 so'm</td>
-          </tr>
-          <tr>
-            <td>2026-11-29</td>
-            <td>2</td>
-            <td>109 000 so'm</td>
-            <td>76 300 so'm</td>
-            <td>0 so'm</td>
-            <td>32 700 so'm</td>
-          </tr>
+          {% endfor %}
         </tbody>
       </table>
     </div>
   </div>
 </div>
-
 {% endblock content %}
