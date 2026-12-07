@@ -3,133 +3,189 @@
 {% block content %}
 <div class="row g-3">
   <div class="col-xl-8">
-    <input type="radio" name="cat" id="c99" class="d-none" checked><input type="radio" name="cat" id="c0"
-      class="d-none"><input type="radio" name="cat" id="c1" class="d-none"><input type="radio" name="cat" id="c2"
-      class="d-none"><input type="radio" name="cat" id="c3" class="d-none"><input type="radio" name="cat" id="c4"
-      class="d-none"><input type="radio" name="cat" id="c5" class="d-none"><input type="radio" name="cat" id="c6"
-      class="d-none"><input type="radio" name="cat" id="c7" class="d-none"><input type="radio" name="cat" id="c8"
-      class="d-none"><input type="radio" name="cat" id="c9" class="d-none"><input class="form-control mb-3"
-      style="max-width:420px" placeholder="Nomi, generik yoki shtrix-kod">
-    <div class="chips d-flex flex-wrap gap-1 mb-3"><label class="btn btn-outline-primary btn-sm"
-        for="c99">Hammasi</label><label class="btn btn-outline-primary btn-sm" for="c0">Antibiotiklar</label><label
-        class="btn btn-outline-primary btn-sm" for="c1">Og&#x27;riq qoldiruvchi</label><label
-        class="btn btn-outline-primary btn-sm" for="c2">Vitaminlar</label><label class="btn btn-outline-primary btn-sm"
-        for="c3">Yurak-qon tomir</label><label class="btn btn-outline-primary btn-sm" for="c4">Teri
-        kasalliklari</label><label class="btn btn-outline-primary btn-sm" for="c5">Shamollash</label><label
-        class="btn btn-outline-primary btn-sm" for="c6">Oshqozon-ichak</label><label
-        class="btn btn-outline-primary btn-sm" for="c7">Birinchi yordam</label><label
-        class="btn btn-outline-primary btn-sm" for="c8">Allergiya</label><label class="btn btn-outline-primary btn-sm"
-        for="c9">Bolalar uchun</label></div>
+    <form method="get" id="posFilterForm">
+      <input type="radio" name="cat" id="c0" value="" class="d-none" {% if not selected_cat %}checked{% endif %}>
+
+      {% for ctg in category %}
+      <input type="radio" name="cat" id="c{{ ctg.id }}" value="{{ ctg.id }}" class="d-none" {% if selected_cat == ctg.id|stringformat:"s" %}checked{% endif %}>
+      {% endfor %}
+
+      <input type="search" name="q" value="{{ search_query }}" class="form-control mb-3" style="max-width:420px"
+        placeholder="Nomi, generik yoki shtrix-kod">
+
+      <div class="chips d-flex flex-wrap gap-1 mb-3">
+        <label class="btn btn-sm {% if not selected_cat %}btn-primary{% else %}btn-outline-primary{% endif %}" for="c0">
+          Hammasi
+        </label>
+        {% for ctg in category %}
+        <label
+          class="btn btn-sm {% if selected_cat == ctg.id|stringformat:'s' %}btn-primary{% else %}btn-outline-primary{% endif %}"
+          for="c{{ ctg.id }}">
+          {{ ctg.name }}
+        </label>
+        {% endfor %}
+      </div>
+    </form>
+
     <div class="row row-cols-2 row-cols-md-3 row-cols-xxl-4 g-2 prod-grid">
-      <div class="col" data-c="c1"><a class="card prod h-100 text-decoration-none text-body disabled" href="#">
-          <div class="card-body p-2">
-            <div class="fw-semibold">Paratsetamol 500 mg</div>
-            <div class="small text-body-secondary">Paratsetamol</div>
-            <div class="small text-body-secondary">Shtrix: 4781000000</div>
-            <div class="text-primary fw-bold">4 500 so'm</div>
-            <div class="d-flex justify-content-between align-items-center"><small class="text-body-secondary">Qoldiq:
-                0</small><span class="badge rounded-pill text-bg-danger">Tugagan</span></div>
-          </div>
-        </a></div>
-      <div class="col" data-c="c1"><a class="card prod h-100 text-decoration-none text-body" href="#">
-          <div class="card-body p-2">
-            <div class="fw-semibold">Ibuprofen 200 mg</div>
-            <div class="small text-body-secondary">Ibuprofen</div>
-            <div class="small text-body-secondary">Shtrix: 4781000137</div>
-            <div class="text-primary fw-bold">9 800 so'm</div>
-            <div class="d-flex justify-content-between align-items-center"><small class="text-body-secondary">Qoldiq:
-                33</small><span class="badge rounded-pill text-bg-success">Mavjud</span></div>
-          </div>
-        </a></div>
-      <div class="col" data-c="c6"><a class="card prod h-100 text-decoration-none text-body" href="#">
-          <div class="card-body p-2">
-            <div class="fw-semibold">No-Shpa</div>
-            <div class="small text-body-secondary">Drotaverin</div>
-            <div class="small text-body-secondary">Shtrix: 4781000959</div>
-            <div class="text-primary fw-bold">21 000 so'm</div>
-            <div class="d-flex justify-content-between align-items-center"><small class="text-body-secondary">Qoldiq:
-                4</small><span class="badge rounded-pill text-bg-warning">Kam qolgan</span></div>
-          </div>
-        </a></div>
+      {% for dori in dorilar %}
+      <div class="col" data-c="c{{ dori.category_id }}">
+        <form method="post" action="{% url 'pos:add_item' dori.id %}" class="h-100">
+          {% csrf_token %}
+          <button type="submit"
+            class="card prod w-100 h-100 text-start text-decoration-none text-body border {% if not dori.is_active or dori.amount == 0 %}disabled opacity-50{% endif %}"
+            {% if not dori.is_active or dori.amount == 0 %}disabled{% endif %}>
+            <div class="card-body p-2">
+              <div class="fw-semibold">{{ dori.name }} {{ dori.dosage }}</div>
+              <div class="small text-body-secondary">{{ dori.generic_name }}</div>
+              <div class="small text-body-secondary">Shtrix: {{ dori.barcode }}</div>
+              <div class="text-primary fw-bold">{{ dori.price }} so'm</div>
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-body-secondary">
+                  Qoldiq: {{ dori.amount }}
+                </small>
+                {% if dori.amount == 0 %}
+                <span class="badge rounded-pill text-bg-danger">Tugagan</span>
+                {% elif dori.amount > 10 %}
+                <span class="badge rounded-pill text-bg-success">Mavjud</span>
+                {% else %}
+                <span class="badge rounded-pill text-bg-warning">Kam qolgan</span>
+                {% endif %}
+              </div>
+            </div>
+          </button>
+        </form>
+      </div>
+      {% endfor %}
     </div>
-    <nav class="mt-3">
-      <ul class="pagination pagination-sm justify-content-center mb-0">
-        <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
-        <li class="page-item active"><a class="page-link" href="#">1</a></li>
-        <li class="page-item"><a class="page-link" href="#">2</a></li>
-        <li class="page-item"><a class="page-link" href="#">3</a></li>
-        <li class="page-item"><a class="page-link" href="#">›</a></li>
-      </ul>
-      <div class="text-center small text-body-secondary mt-1">Jami: 24 ta</div>
-    </nav>
   </div>
+
   <div class="col-xl-4">
     <div class="card shadow-sm border-0 sticky-xl-top">
-      <div class="card-header bg-white fw-semibold text-primary">Joriy chek</div>
+      <div class="card-header bg-white fw-semibold text-primary d-flex justify-content-between">
+        <span>Joriy chek</span>
+        {% if receipt %}<small class="text-body-secondary">{{ receipt.name }}</small>{% endif %}
+      </div>
+
       <div class="card-body">
         <ul class="list-group list-group-flush mb-3">
-          <li class="list-group-item d-flex justify-content-between align-items-center px-0"><span>Paratsetamol 500
-              mg</span><span class="d-flex align-items-center gap-1"><a class="btn btn-outline-primary btn-sm py-0"
-                href="#">−</a><b>2</b><a class="btn btn-outline-primary btn-sm py-0" href="#">+</a><a
-                class="btn btn-danger btn-sm py-0" href="#">×</a></span></li>
-          <li class="list-group-item d-flex justify-content-between align-items-center px-0"><span>No-Shpa</span><span
-              class="d-flex align-items-center gap-1"><a class="btn btn-outline-primary btn-sm py-0"
-                href="#">−</a><b>1</b><a class="btn btn-outline-primary btn-sm py-0" href="#">+</a><a
-                class="btn btn-danger btn-sm py-0" href="#">×</a></span></li>
-          <li class="list-group-item d-flex justify-content-between align-items-center px-0"><span>Vitamin C 500
-              mg</span><span class="d-flex align-items-center gap-1"><a class="btn btn-outline-primary btn-sm py-0"
-                href="#">−</a><b>1</b><a class="btn btn-outline-primary btn-sm py-0" href="#">+</a><a
-                class="btn btn-danger btn-sm py-0" href="#">×</a></span></li>
+          {% for item in check_items %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span>{{ item.dori.name }} {{ item.dori.dosage }}</span>
+            <span class="d-flex align-items-center gap-1">
+              <form method="post" action="{% url 'pos:item_action' item.id 'dec' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-primary btn-sm py-0">-</button>
+              </form>
+              <b>{{ item.amount }}</b>
+              <form method="post" action="{% url 'pos:item_action' item.id 'inc' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-primary btn-sm py-0">+</button>
+              </form>
+              <form method="post" action="{% url 'pos:item_action' item.id 'del' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm py-0">x</button>
+              </form>
+            </span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-body-secondary px-0">
+            Chek hozircha bo‘sh
+          </li>
+          {% endfor %}
         </ul>
-        <div class="d-flex justify-content-between fs-4 fw-bold text-primary my-2"><span>Jami</span><span>45 000
-            so'm</span></div>
-        <div class="d-flex gap-2"><a class="btn btn-primary flex-fill" href="#pay">To'lov (F8)</a><a
-            class="btn btn-outline-primary" href="#">Tozalash</a></div>
+
+        <div class="d-flex justify-content-between fs-4 fw-bold text-primary my-2">
+          <span>Jami</span>
+          <span>{{ total_sum }} so'm</span>
+        </div>
+
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary flex-fill {% if not check_items %}disabled{% endif %}" href="#pay">To'lov (F8)</a>
+          <form method="post" action="{% url 'pos:clear' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-primary">Tozalash</button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-
-<!-- Modal: #pay (CSS :target orqali ochiladi) -->
-<div class="modal" id="pay" tabindex="-1"><a class="modal-bd" href="#"></a>
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable ">
-    <div class="modal-content">
+<!-- Modal: #pay -->
+<div class="modal" id="pay" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <form method="post" action="{% url 'pos:checkout' %}" class="modal-content">
+      {% csrf_token %}
       <div class="modal-header">
-        <h5 class="modal-title text-primary">To'lov: 45 000 so'm</h5><a class="btn-close" href="#"></a>
+        <h5 class="modal-title text-primary">To'lov: {{ total_sum }} so'm</h5>
+        <a class="btn-close" href="#"></a>
       </div>
       <div class="modal-body">
         <div class="row g-3">
-          <div class="col-md-6"><label class="form-label">Usul</label><select class="form-select">
-              <option selected>Naqd</option>
-              <option>Karta</option>
-            </select></div>
+          <div class="col-md-6">
+            <label class="form-label">Usul</label>
+            <select name="pay_type" class="form-select">
+              {% for val, label in pay_types %}
+              <option value="{{ val }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
         </div>
       </div>
-      <div class="modal-footer"><a class="btn btn-primary" href="#chek">Tasdiqlash (F9)</a><a
-          class="btn btn-outline-secondary" href="#">Bekor</a></div>
-    </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Tasdiqlash (F9)</button>
+        <a class="btn btn-outline-secondary" href="#">Bekor</a>
+      </div>
+    </form>
   </div>
 </div>
-<!-- Modal: #chek (CSS :target orqali ochiladi) -->
-<div class="modal" id="chek" tabindex="-1"><a class="modal-bd" href="#"></a>
+
+<!-- Modal: #chek -->
+<div class="modal" id="chek" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title text-primary">Chek</h5><a class="btn-close" href="#"></a>
+        <h5 class="modal-title text-primary">Chek</h5>
+        <a class="btn-close" href="#"></a>
       </div>
       <div class="modal-body">
-        <div class="font-monospace small"><b>MediCore Dorixona</b><br>Toshkent sh. · +998 71 000 00 00
-          <hr>Chek: CH-1015<br>Sana: 2026-12-05 15:20<br>Kassir: Jasur Toshmatov<br>
-          <hr>Paratsetamol 500 mg<br>&nbsp;2 × 4 500 so'm = 9 000 so'm<br>No-Shpa<br>&nbsp;1 × 21 000 so'm = 21 000
-          so'm<br>Vitamin C 500 mg<br>&nbsp;1 × 15 000 so'm = 15 000 so'm
-          <hr>Jami: 45 000 so'm<br><b>To'lov: 45 000 so'm</b> (Naqd)
-          <hr>Xaridingiz uchun rahmat!
+        {% if last_sale %}
+        <div class="font-monospace small">
+          <b>Dorixona POS</b><br>
+          <hr>
+          Chek: {{ last_sale.receipt.name }}<br>
+          Sana: {{ last_sale.created_at|date:"Y-m-d H:i" }}<br>
+          Kassir: {{ last_sale.receipt.cashier.get_full_name|default:last_sale.receipt.cashier.username }}<br>
+          <hr>
+          {% for row in last_sale_items %}
+          {{ row.name }}<br>&nbsp;{{ row.amount }} × {{ row.unit_price }} so'm = {{ row.line_total }} so'm<br>
+          {% endfor %}
+          <hr>
+          Jami: {{ last_sale.total_price }} so'm<br>
+          <b>To'lov: {{ last_sale.total_price }} so'm</b> ({{ last_sale.get_pay_type_display }})
+          <hr>
+          Xaridingiz uchun rahmat!
         </div>
+        {% else %}
+        <div class="small text-body-secondary">Hali yakunlangan chek yo‘q.</div>
+        {% endif %}
       </div>
-      <div class="modal-footer"><a class="btn btn-primary" href="#">Chop etish / PDF</a><a
-          class="btn btn-outline-secondary" href="#">Yopish</a></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Chop etish / PDF</button>
+        <a class="btn btn-outline-secondary" href="#">Yopish</a>
+      </div>
     </div>
   </div>
 </div>
+
+<script>
+  document.querySelectorAll('input[name="cat"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      document.getElementById("posFilterForm").submit();
+    });
+  });
+</script>
 {% endblock content %}
