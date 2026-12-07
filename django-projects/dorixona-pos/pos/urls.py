@@ -6,6 +6,9 @@ from .views import (
     PosClearReceiptView,
     PosItemActionView,
     PosView,
+    ReturnCreateView,
+    ReturnDeleteView,
+    ReturnEditView,
     ReturnsView,
     SaleCancelView,
     SalesView,
@@ -22,4 +25,8 @@ urlpatterns = [
     path("sales/", SalesView.as_view(), name="sale"),
     path("sales/<int:sale_id>/cancel/", SaleCancelView.as_view(), name="sale_cancel"),
     path("returns/", ReturnsView.as_view(), name="return"),
+    path("returns/", ReturnsView.as_view(), name="returns"),
+    path("returns/create/", ReturnCreateView.as_view(), name="return_create"),
+    path("returns/<int:return_id>/edit/", ReturnEditView.as_view(), name="return_edit"),
+    path("returns/<int:return_id>/delete/", ReturnDeleteView.as_view(), name="return_delete"),
 ]

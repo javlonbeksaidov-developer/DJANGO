@@ -1,13 +1,17 @@
 {% extends 'base.html' %}
 {% block page_title %}Qaytarishlar{% endblock %}
 {% block content %}
-<div class="d-flex gap-2 mb-3"><input class="form-control" style="max-width:320px" value="CH-1003"
-    placeholder="Chek raqami (masalan CH-1003)"><a class="btn btn-primary" href="#find">Chekni topish</a></div>
-<div class="card shadow-sm border-0 ">
+<form method="get" class="d-flex gap-2 mb-3">
+  <input type="search" name="receipt" value="{{ receipt_query }}" class="form-control" style="max-width:320px"
+    placeholder="Chek raqami (masalan CH-1003)">
+  <button type="submit" class="btn btn-primary">Chekni topish</button>
+</form>
+
+<div class="card shadow-sm border-0">
   <div class="card-header bg-white fw-semibold text-primary">Qaytarishlar tarixi</div>
   <div class="card-body p-0">
     <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0 ">
+      <table class="table table-hover align-middle mb-0">
         <thead class="table-light">
           <tr>
             <th>Sana</th>
@@ -22,46 +26,55 @@
           </tr>
         </thead>
         <tbody>
+          {% for ret in returns %}
           <tr>
-            <td>2026-12-04</td>
-            <td>CH-1003</td>
-            <td>Amoksitsillin 500 mg</td>
-            <td>1</td>
-            <td>Mijoz fikridan qaytdi</td>
-            <td>18 500 so'm</td>
-            <td>Jasur Toshmatov</td>
-            <td>Aziza Karimova</td>
-            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
-                href="#del">O'chirish</a></td>
+            <td>{{ ret.date|date:"Y-m-d" }}</td>
+            <td>{{ ret.receipt.name }}</td>
+            <td>{{ ret.dori.name }} {{ ret.dori.dosage }}</td>
+            <td>{{ ret.amount }}</td>
+            <td>{{ ret.reason }}</td>
+            <td>{{ ret.total_price }} so'm</td>
+            <td>
+              {{ret.receipt.cashier.employee_profile.full_name|default:ret.receipt.cashier.get_full_name|default:ret.receipt.cashier.username}}
+            </td>
+            <td>
+              {{ret.return_cashier.employee_profile.full_name|default:ret.return_cashier.get_full_name|default:ret.return_cashier.username}}
+            </td>
+            <td class="text-nowrap">
+              <a class="btn btn-sm btn-outline-primary" href="#edit-{{ ret.pk }}">Tahrirlash</a>
+              <a class="btn btn-sm btn-danger" href="#del-{{ ret.pk }}">O'chirish</a>
+            </td>
           </tr>
+          {% empty %}
           <tr>
-            <td>2026-12-03</td>
-            <td>CH-1005</td>
-            <td>Nurofen</td>
-            <td>1</td>
-            <td>Shikastlangan</td>
-            <td>32 000 so'm</td>
-            <td>Jasur Toshmatov</td>
-            <td>Jasur Toshmatov</td>
-            <td><a class="btn btn-sm btn-outline-primary" href="#edit">Tahrirlash</a> <a class="btn btn-sm btn-danger"
-                href="#del">O'chirish</a></td>
+            <td colspan="9" class="text-center text-body-secondary py-4">
+              Hali qaytarishlar mavjud emas.
+            </td>
           </tr>
+          {% endfor %}
         </tbody>
       </table>
     </div>
   </div>
 </div>
 
-
-<div class="modal" id="find" tabindex="-1"><a class="modal-bd" href="#"></a>
+<!-- Modal: #find -->
+<div class="modal" id="find" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-    <div class="modal-content">
+    <form method="post" action="{% url 'pos:return_create' %}" class="modal-content">
+      {% csrf_token %}
+      <input type="hidden" name="receipt_id" value="{{ found_receipt.id|default:'' }}">
       <div class="modal-header">
-        <h5 class="modal-title text-primary">Chek CH-1003</h5><a class="btn-close" href="#"></a>
+        <h5 class="modal-title text-primary">
+          {% if found_receipt %}Chek {{ found_receipt.name }}{% else %}Chekni topish{% endif %}
+        </h5>
+        <a class="btn-close" href="#"></a>
       </div>
       <div class="modal-body">
+        {% if found_items %}
         <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0 ">
+          <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
               <tr>
                 <th>Dori</th>
@@ -71,76 +84,101 @@
               </tr>
             </thead>
             <tbody>
+              {% for row in found_items %}
               <tr>
-                <td>Nurofen</td>
-                <td>1</td>
-                <td>0</td>
-                <td><input class="form-control form-control-sm" type="number" min="0" value="0" style="width:90px"></td>
+                <td>{{ row.check_item.dori.name }} {{ row.check_item.dori.dosage }}</td>
+                <td>{{ row.sold_amount }}</td>
+                <td>{{ row.returned_amount }}</td>
+                <td>
+                  <input type="number" name="qty_{{ row.check_item.id }}" class="form-control form-control-sm" min="0"
+                    max="{{ row.max_returnable }}" value="0" style="width:90px" {% if row.max_returnable == 0 %}disabled{% endif %}>
+                </td>
               </tr>
-              <tr>
-                <td>No-Shpa</td>
-                <td>2</td>
-                <td>0</td>
-                <td><input class="form-control form-control-sm" type="number" min="0" value="0" style="width:90px"></td>
-              </tr>
-              <tr>
-                <td>Loratadin 10 mg</td>
-                <td>3</td>
-                <td>0</td>
-                <td><input class="form-control form-control-sm" type="number" min="0" value="0" style="width:90px"></td>
-              </tr>
+              {% endfor %}
             </tbody>
           </table>
-        </div><select class="form-select mt-3">
-          <option>Mijoz fikridan qaytdi</option>
-          <option>Noto'g'ri dori berilgan</option>
-          <option>Shikastlangan</option>
-          <option>Muddati o'tgan</option>
-        </select>
-      </div>
-      <div class="modal-footer"><a class="btn btn-primary" href="#">Tasdiqlash</a><a class="btn btn-outline-secondary"
-          href="#">Bekor</a></div>
-    </div>
-  </div>
-</div>
-<!-- Modal: #edit (CSS :target orqali ochiladi) -->
-<div class="modal" id="edit" tabindex="-1"><a class="modal-bd" href="#"></a>
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable ">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title text-primary">Qaytarishni tahrirlash</h5><a class="btn-close" href="#"></a>
-      </div>
-      <div class="modal-body">
-        <div class="row g-3">
-          <div class="col-md-6"><label class="form-label">Soni</label><input class="form-control" type="number"
-              value="1"></div>
-          <div class="col-md-6"><label class="form-label">Sabab</label><select class="form-select">
-              <option selected>Mijoz fikridan qaytdi</option>
-              <option>Noto&#x27;g&#x27;ri dori berilgan</option>
-              <option>Shikastlangan</option>
-              <option>Muddati o&#x27;tgan</option>
-            </select></div>
         </div>
+        <select name="reason" class="form-select mt-3">
+          {% for r in reasons %}
+          <option value="{{ r }}">{{ r }}</option>
+          {% endfor %}
+        </select>
+        {% else %}
+        <p class="mb-0 text-body-secondary">Chek raqamini kiriting va "Chekni topish" tugmasini bosing.</p>
+        {% endif %}
       </div>
-      <div class="modal-footer"><a class="btn btn-primary" href="#">Saqlash</a><a class="btn btn-outline-secondary"
-          href="#">Bekor qilish</a></div>
-    </div>
-  </div>
-</div>
-<!-- Modal: #del (CSS :target orqali ochiladi) -->
-<div class="modal" id="del" tabindex="-1"><a class="modal-bd" href="#"></a>
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a>
+      <div class="modal-footer">
+        {% if found_items %}
+        <button type="submit" class="btn btn-primary">Tasdiqlash</button>
+        {% endif %}
+        <a class="btn btn-outline-secondary" href="#">Bekor</a>
       </div>
-      <div class="modal-body">
-        <p class=mb-0>Qaytarish o'chirilsinmi? Sotuv va ombor avvalgi holatga qaytadi.</p>
-      </div>
-      <div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a
-          class="btn btn-outline-secondary" href="#">Bekor qilish</a></div>
-    </div>
+    </form>
   </div>
 </div>
 
+{% for ret in returns %}
+<!-- Modal: #edit-{{ ret.pk }} -->
+<div class="modal" id="edit-{{ ret.pk }}" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <form method="post" action="{% url 'pos:return_edit' ret.pk %}" class="modal-content">
+      {% csrf_token %}
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Qaytarishni tahrirlash ({{ ret.receipt.name }})</h5>
+        <a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Soni</label>
+            <input type="number" name="amount" class="form-control" min="1" value="{{ ret.amount }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Sabab</label>
+            <select name="reason" class="form-select">
+              {% for r in reasons %}
+              <option value="{{ r }}" {% if ret.reason == r %}selected{% endif %}>{{ r }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Saqlash</button>
+        <a class="btn btn-outline-secondary" href="#">Bekor qilish</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: #del-{{ ret.pk }} -->
+<div class="modal" id="del-{{ ret.pk }}" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
+    <form method="post" action="{% url 'pos:return_delete' ret.pk %}" class="modal-content">
+      {% csrf_token %}
+      <div class="modal-header">
+        <h5 class="modal-title text-primary">Tasdiqlash</h5>
+        <a class="btn-close" href="#"></a>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">Qaytarish o'chirilsinmi? Sotuv va ombor avvalgi holatga qaytadi.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-danger">Ha, tasdiqlayman</button>
+        <a class="btn btn-outline-secondary" href="#">Bekor qilish</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+{% if open_find_modal %}
+<script>
+  if (window.location.hash !== "#find") {
+    window.location.hash = "#find";
+  }
+</script>
+{% endif %}
 {% endblock content %}

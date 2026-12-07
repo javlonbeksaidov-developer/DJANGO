@@ -4,16 +4,16 @@ from decimal import Decimal
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import transaction
-from django.db.models import F, Q
+from django.db.models import F, Q, Sum
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.utils import timezone
 from django.views import View
-from django.views.generic import ListView, TemplateView
+from django.views.generic import ListView
 
 from dorilar.models import Category, Dorilar
 
-from .models import CheckItem, Receipt, Sale
+from .models import CheckItem, Receipt, Return, Sale
 
 
 def get_or_create_active_receipt(user):
@@ -299,5 +299,195 @@ class SaleCancelView(LoginRequiredMixin, View):
         return redirect("pos:sale")
 
 
-class ReturnsView(TemplateView):
+class ReturnsView(LoginRequiredMixin, ListView):
+    model = Return
     template_name = "pos/returns.html"
+    context_object_name = "returns"
+
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .select_related("receipt", "receipt__cashier", "dori", "return_cashier")
+        )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        receipt_code = self.request.GET.get("receipt", "").strip()
+        context["receipt_query"] = receipt_code
+        context["found_receipt"] = None
+        context["found_items"] = []
+        context["open_find_modal"] = False
+
+        if receipt_code:
+            receipt = (
+                Receipt.objects.filter(name__iexact=receipt_code, status=True)
+                .select_related("cashier")
+                .prefetch_related("items__dori")
+                .first()
+            )
+            if not receipt:
+                messages.warning(
+                    self.request,
+                    f"'{receipt_code}' raqamli sotilgan chek topilmadi.",
+                )
+            else:
+                context["found_receipt"] = receipt
+                context["open_find_modal"] = True
+                items_data = []
+                for item in receipt.items.all():
+                    returned_qty = (
+                        Return.objects.filter(receipt=receipt, dori=item.dori).aggregate(
+                            total=Sum("amount")
+                        )["total"]
+                        or 0
+                    )
+                    max_returnable = max(item.amount - returned_qty, 0)
+                    items_data.append({
+                        "check_item": item,
+                        "sold_amount": item.amount,
+                        "returned_amount": returned_qty,
+                        "max_returnable": max_returnable,
+                    })
+                context["found_items"] = items_data
+
+        context["reasons"] = [
+            "Mijoz fikridan qaytdi",
+            "Noto'g'ri dori berilgan",
+            "Shikastlangan",
+            "Muddati o'tgan",
+        ]
+        return context
+
+
+class ReturnCreateView(LoginRequiredMixin, View):
+    @transaction.atomic
+    def post(self, request):
+        receipt_id = request.POST.get("receipt_id")
+        reason = request.POST.get("reason", "").strip() or "Mijoz fikridan qaytdi"
+        receipt = get_object_or_404(Receipt, pk=receipt_id, status=True)
+
+        created_count = 0
+        for item in receipt.items.select_related("dori"):
+            raw_qty = request.POST.get(f"qty_{item.id}", "0").strip()
+            try:
+                qty = int(raw_qty)
+            except ValueError:
+                qty = 0
+
+            if qty <= 0:
+                continue
+
+            already_returned = (
+                Return.objects.filter(receipt=receipt, dori=item.dori).aggregate(
+                    total=Sum("amount")
+                )["total"]
+                or 0
+            )
+            max_returnable = item.amount - already_returned
+            if qty > max_returnable:
+                messages.error(
+                    request,
+                    f"{item.dori.name} uchun maksimal qaytarish soni {max_returnable} ta.",
+                )
+                return redirect(f"{redirect('pos:returns').url}?receipt={receipt.name}#find")
+
+            dori = Dorilar.objects.select_for_update().get(pk=item.dori_id)
+            dori.amount += qty
+            dori.save(update_fields=["amount"])
+
+            Return.objects.create(
+                receipt=receipt,
+                dori=dori,
+                amount=qty,
+                reason=reason,
+                total_price=Decimal(qty) * item.unit_price,
+                return_cashier=request.user,
+            )
+            created_count += 1
+
+        if created_count == 0:
+            messages.warning(request, "Qaytarish uchun kamida 1 ta dori sonini kiriting.")
+            return redirect(f"{redirect('pos:returns').url}?receipt={receipt.name}#find")
+
+        messages.success(request, f"{receipt.name} bo‘yicha qaytarish saqlandi.")
+        return redirect("pos:returns")
+
+
+class ReturnEditView(LoginRequiredMixin, View):
+    @transaction.atomic
+    def post(self, request, return_id):
+        ret_obj = get_object_or_404(
+            Return.objects.select_related("receipt", "dori"), pk=return_id
+        )
+        reason = request.POST.get("reason", "").strip() or ret_obj.reason
+        try:
+            new_amount = int(request.POST.get("amount", ret_obj.amount))
+        except ValueError:
+            new_amount = ret_obj.amount
+
+        if new_amount < 1:
+            messages.warning(request, "Soni kamida 1 bo‘lishi kerak.")
+            return redirect("pos:returns")
+
+        check_item = CheckItem.objects.filter(
+            receipt=ret_obj.receipt, dori=ret_obj.dori
+        ).first()
+        other_returned = (
+            Return.objects.filter(receipt=ret_obj.receipt, dori=ret_obj.dori)
+            .exclude(pk=ret_obj.pk)
+            .aggregate(total=Sum("amount"))["total"]
+            or 0
+        )
+        max_allowed = (check_item.amount if check_item else new_amount) - other_returned
+        if new_amount > max_allowed:
+            messages.error(
+                request,
+                f"Chekdagi sotilgan miqdordan oshib ketdi (maksimal: {max_allowed}).",
+            )
+            return redirect("pos:returns")
+
+        diff = new_amount - ret_obj.amount
+        dori = Dorilar.objects.select_for_update().get(pk=ret_obj.dori_id)
+        if diff > 0:
+            dori.amount += diff
+            dori.save(update_fields=["amount"])
+        elif diff < 0:
+            if dori.amount < abs(diff):
+                messages.error(request, "Omborda kamaytirish uchun yetarli qoldiq yo'q.")
+                return redirect("pos:returns")
+            dori.amount -= abs(diff)
+            dori.save(update_fields=["amount"])
+
+        unit_price = check_item.unit_price if check_item else (
+            ret_obj.total_price / ret_obj.amount if ret_obj.amount else Decimal("0.00")
+        )
+        ret_obj.amount = new_amount
+        ret_obj.reason = reason
+        ret_obj.total_price = Decimal(new_amount) * unit_price
+        ret_obj.save(update_fields=["amount", "reason", "total_price"])
+
+        messages.success(request, "Qaytarish ma'lumotlari yangilandi.")
+        return redirect("pos:returns")
+
+
+class ReturnDeleteView(LoginRequiredMixin, View):
+    @transaction.atomic
+    def post(self, request, return_id):
+        ret_obj = get_object_or_404(
+            Return.objects.select_related("dori"), pk=return_id
+        )
+        dori = Dorilar.objects.select_for_update().get(pk=ret_obj.dori_id)
+        if dori.amount < ret_obj.amount:
+            messages.error(
+                request,
+                f"O'chirish mumkin emas: {dori.name} qoldig'i qaytarilgan sondan kam.",
+            )
+            return redirect("pos:returns")
+
+        dori.amount -= ret_obj.amount
+        dori.save(update_fields=["amount"])
+        ret_obj.delete()
+
+        messages.success(request, "Qaytarish o'chirildi va ombor qoldig'i tiklandi.")
+        return redirect("pos:returns")
