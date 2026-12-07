@@ -1,18 +1,28 @@
 {% extends 'base.html' %}
 {% block page_title %}Sotuvlar{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap gap-2 mb-3"><input class="form-control" style="max-width:320px"
-    placeholder="Chek raqami"><select class="form-select" style="max-width:200px">
-    <option>Barcha to'lovlar</option>
-    <option>Naqd</option>
-    <option>Karta</option>
-    <option>O'tkazma</option>
-    <option>Aralash</option>
-  </select><a class="btn btn-outline-primary" href="#">CSV</a></div>
-<div class="card shadow-sm border-0 ">
+<form method="get" id="salesFilterForm" class="d-flex flex-wrap gap-2 mb-3">
+  <input type="search" name="receipt" value="{{ receipt_query }}" class="form-control" style="max-width:320px"
+    placeholder="Chek raqami">
+  <select name="pay_type" class="form-select" style="max-width:200px"
+    onchange="document.getElementById('salesFilterForm').submit()">
+    <option value="">Barcha to'lovlar</option>
+    {% for val, label in pay_types %}
+    <option value="{{ val }}" {% if selected_pay_type == val %}selected{% endif %}>
+      {{ label }}
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-primary">Filtrlash</button>
+  <a class="btn btn-outline-primary" href="?receipt={{ receipt_query }}&pay_type={{ selected_pay_type }}&export=csv">
+    CSV
+  </a>
+</form>
+
+<div class="card shadow-sm border-0">
   <div class="card-body">
     <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0 ">
+      <table class="table table-hover align-middle mb-0">
         <thead class="table-light">
           <tr>
             <th>Chek</th>
@@ -25,100 +35,96 @@
           </tr>
         </thead>
         <tbody>
+          {% for sale in sales %}
           <tr>
-            <td>CH-1001</td>
-            <td>2026-12-05 15:00</td>
-            <td>Jasur Toshmatov</td>
-            <td>4 500 so'm</td>
-            <td>Naqd</td>
-            <td><span class="badge rounded-pill text-bg-success">Faol</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="#rCH-1001">Chek</a> <a class="btn btn-sm btn-danger"
-                href="#cancel">Bekor qilish</a></td>
+            <td>{{ sale.receipt.name }}</td>
+            <td>{{ sale.created_at|date:"Y-m-d H:i" }}</td>
+            <td>
+              {{ sale.receipt.cashier.employee_profile.full_name|default:sale.receipt.cashier.get_full_name|default:sale.receipt.cashier.username }}
+            </td>
+            <td>{{ sale.total_price }} so'm</td>
+            <td>{{ sale.get_pay_type_display }}</td>
+            <td>
+              <span class="badge rounded-pill text-bg-success">Faol</span>
+            </td>
+            <td class="text-nowrap">
+              <a class="btn btn-sm btn-outline-primary" href="#chek-{{ sale.pk }}">
+                Chek
+              </a>
+              <a class="btn btn-sm btn-danger" href="#cancel-{{ sale.pk }}">
+                Bekor qilish
+              </a>
+            </td>
           </tr>
+          {% empty %}
           <tr>
-            <td>CH-1002</td>
-            <td>2026-12-04 14:00</td>
-            <td>Jasur Toshmatov</td>
-            <td>42 000 so'm</td>
-            <td>Karta</td>
-            <td><span class="badge rounded-pill text-bg-success">Faol</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="#rCH-1002">Chek</a> <a class="btn btn-sm btn-danger"
-                href="#cancel">Bekor qilish</a></td>
+            <td colspan="7" class="text-center text-body-secondary py-4">
+              Sotuvlar topilmadi.
+            </td>
           </tr>
-
+          {% endfor %}
         </tbody>
       </table>
     </div>
-    <nav class="mt-3">
-      <ul class="pagination pagination-sm justify-content-center mb-0">
-        <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
-        <li class="page-item active"><a class="page-link" href="#">1</a></li>
-        <li class="page-item"><a class="page-link" href="#">2</a></li>
-        <li class="page-item"><a class="page-link" href="#">3</a></li>
-        <li class="page-item"><a class="page-link" href="#">›</a></li>
-      </ul>
-      <div class="text-center small text-body-secondary mt-1">Jami: 14 ta</div>
-    </nav>
   </div>
 </div>
 
-
-<!-- Modal: #rCH-1001 (CSS :target orqali ochiladi) -->
-<div class="modal" id="rCH-1001" tabindex="-1"><a class="modal-bd" href="#"></a>
+{% for sale in sales %}
+<!-- Modal: #chek-{{ sale.pk }} -->
+<div class="modal" id="chek-{{ sale.pk }}" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title text-primary">Chek CH-1001</h5><a class="btn-close" href="#"></a>
+        <h5 class="modal-title text-primary">Chek {{ sale.receipt.name }}</h5>
+        <a class="btn-close" href="#"></a>
       </div>
       <div class="modal-body">
-        <div class="font-monospace small"><b>MediCore Dorixona</b><br>Toshkent sh. · +998 71 000 00 00
-          <hr>Chek: CH-1001<br>Sana: 2026-12-05 15:00<br>Kassir: Jasur Toshmatov<br>
-          <hr>Paratsetamol 500 mg<br>&nbsp;1 × 4 500 so'm = 4 500 so'm
-          <hr>Jami: 4 500 so'm<br><b>To'lov: 4 500 so'm</b> (Naqd)
-          <hr>Xaridingiz uchun rahmat!
+        <div class="font-monospace small">
+          <b>Dorixona POS</b>
+          <hr>
+          Chek: {{ sale.receipt.name }}<br>
+          Sana: {{ sale.created_at|date:"Y-m-d H:i" }}<br>
+          Kassir: {{ sale.receipt.cashier.employee_profile.full_name|default:sale.receipt.cashier.get_full_name|default:sale.receipt.cashier.username }}<br>
+          <hr>
+          {% for item in sale.receipt.items.all %}
+          {{ item.dori.name }} {{ item.dori.dosage }}<br>
+          &nbsp;{{ item.amount }} x {{ item.unit_price }} so'm = {% widthratio item.amount 1 item.unit_price %} so'm<br>
+          {% endfor %}
+          <hr>
+          Jami: {{ sale.total_price }} so'm<br>
+          <b>To'lov: {{ sale.total_price }} so'm</b> ({{ sale.get_pay_type_display }})
+          <hr>
+          Xaridingiz uchun rahmat!
         </div>
       </div>
-      <div class="modal-footer"><a class="btn btn-primary" href="#">Chop etish / PDF</a><a
-          class="btn btn-outline-secondary" href="#">Yopish</a></div>
-    </div>
-  </div>
-</div>
-<!-- Modal: #rCH-1002 (CSS :target orqali ochiladi) -->
-<div class="modal" id="rCH-1002" tabindex="-1"><a class="modal-bd" href="#"></a>
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title text-primary">Chek CH-1002</h5><a class="btn-close" href="#"></a>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Chop etish / PDF</button>
+        <a class="btn btn-outline-secondary" href="#">Yopish</a>
       </div>
-      <div class="modal-body">
-        <div class="font-monospace small"><b>MediCore Dorixona</b><br>Toshkent sh. · +998 71 000 00 00
-          <hr>Chek: CH-1002<br>Sana: 2026-12-04 14:00<br>Kassir: Jasur Toshmatov<br>
-          <hr>Setirizin 10 mg<br>&nbsp;1 × 12 000 so'm = 12 000 so'm<br>Vitamin C 500 mg<br>&nbsp;2 × 15 000 so'm = 30
-          000 so'm
-          <hr>Jami: 42 000 so'm<br><b>To'lov: 42 000 so'm</b> (Karta)
-          <hr>Xaridingiz uchun rahmat!
-        </div>
-      </div>
-      <div class="modal-footer"><a class="btn btn-primary" href="#">Chop etish / PDF</a><a
-          class="btn btn-outline-secondary" href="#">Yopish</a></div>
     </div>
   </div>
 </div>
 
-<!-- Modal: #cancel (CSS :target orqali ochiladi) -->
-<div class="modal" id="cancel" tabindex="-1"><a class="modal-bd" href="#"></a>
+<!-- Modal: #cancel-{{ sale.pk }} -->
+<div class="modal" id="cancel-{{ sale.pk }}" tabindex="-1">
+  <a class="modal-bd" href="#"></a>
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
-    <div class="modal-content">
+    <form method="post" action="{% url 'pos:sale_cancel' sale.pk %}" class="modal-content">
+      {% csrf_token %}
       <div class="modal-header">
-        <h5 class="modal-title text-primary">Tasdiqlash</h5><a class="btn-close" href="#"></a>
+        <h5 class="modal-title text-primary">Tasdiqlash ({{ sale.receipt.name }})</h5>
+        <a class="btn-close" href="#"></a>
       </div>
       <div class="modal-body">
-        <p class=mb-0>Sotuv bekor qilinsinmi? Dorilar omborga qaytariladi.</p>
+        <p class="mb-0">Sotuv bekor qilinsinmi? Dorilar omborga qaytariladi.</p>
       </div>
-      <div class="modal-footer"><a class="btn btn-danger" href="#">Ha, tasdiqlayman</a><a
-          class="btn btn-outline-secondary" href="#">Bekor qilish</a></div>
-    </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-danger">Ha, tasdiqlayman</button>
+        <a class="btn btn-outline-secondary" href="#">Bekor qilish</a>
+      </div>
+    </form>
   </div>
 </div>
-
+{% endfor %}
 {% endblock content %}

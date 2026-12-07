@@ -1,9 +1,11 @@
+import csv
 from decimal import Decimal
 
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import transaction
 from django.db.models import F, Q
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.utils import timezone
 from django.views import View
@@ -77,12 +79,14 @@ class PosView(LoginRequiredMixin, ListView):
         last_sale_items = []
         if last_sale:
             for it in last_sale.receipt.items.all():
-                last_sale_items.append({
-                    "name": f"{it.dori.name} {it.dori.dosage}".strip(),
-                    "amount": it.amount,
-                    "unit_price": it.unit_price,
-                    "line_total": it.amount * it.unit_price,
-                })
+                last_sale_items.append(
+                    {
+                        "name": f"{it.dori.name} {it.dori.dosage}".strip(),
+                        "amount": it.amount,
+                        "unit_price": it.unit_price,
+                        "line_total": it.amount * it.unit_price,
+                    }
+                )
 
         context["check_items"] = items
         context["total_sum"] = total_sum
@@ -197,8 +201,102 @@ class PosCheckoutView(LoginRequiredMixin, View):
         return redirect(f"{redirect('pos:pos').url}#chek")
 
 
-class SalesView(TemplateView):
+class SalesView(LoginRequiredMixin, ListView):
+    model = Sale
     template_name = "pos/sales.html"
+    context_object_name = "sales"
+    ordering = ["-created_at"]  # noqa: RUF012
+
+    def get_queryset(self):
+        queryset = (
+            super()
+            .get_queryset()
+            .select_related("receipt", "receipt__cashier")
+            .prefetch_related("receipt__items__dori")
+        )
+
+        receipt_query = self.request.GET.get("receipt", "").strip()
+        pay_type = self.request.GET.get("pay_type", "").strip()
+
+        if receipt_query:
+            queryset = queryset.filter(receipt__name__icontains=receipt_query)
+
+        if pay_type in Sale.PayType.values:
+            queryset = queryset.filter(pay_type=pay_type)
+
+        if self.request.GET.get("export") == "csv":
+            return queryset
+
+        return queryset
+
+    def get(self, request, *args, **kwargs):
+        if request.GET.get("export") == "csv":
+            queryset = self.get_queryset()
+            response = HttpResponse(content_type="text/csv; charset=utf-8")
+            response["Content-Disposition"] = 'attachment; filename="sales.csv"'
+            response.write("\ufeff")  # Excel uchun UTF-8 BOM
+
+            writer = csv.writer(response)
+            writer.writerow(["Chek", "Sana", "Kassir", "Summa", "To'lov"])
+            for sale in queryset:
+                cashier_name = (
+                    getattr(
+                        getattr(sale.receipt.cashier, "employee_profile", None),
+                        "full_name",
+                        None,
+                    )
+                    or sale.receipt.cashier.get_full_name()
+                    or sale.receipt.cashier.username
+                )
+                writer.writerow(
+                    [
+                        sale.receipt.name,
+                        sale.created_at.strftime("%Y-%m-%d %H:%M"),
+                        cashier_name,
+                        sale.total_price,
+                        sale.get_pay_type_display(),
+                    ]
+                )
+            return response
+
+        return super().get(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["receipt_query"] = self.request.GET.get("receipt", "").strip()
+        context["selected_pay_type"] = self.request.GET.get("pay_type", "").strip()
+        context["pay_types"] = Sale.PayType.choices
+        return context
+
+
+class SaleCancelView(LoginRequiredMixin, View):
+    @transaction.atomic
+    def post(self, request, sale_id):
+        sale = get_object_or_404(
+            Sale.objects.select_related("receipt").prefetch_related(
+                "receipt__items__dori"
+            ),
+            pk=sale_id,
+        )
+        receipt = sale.receipt
+
+        if not receipt.status:
+            messages.warning(request, f"{receipt.name} allaqachon bekor qilingan.")
+            return redirect("pos:sale")
+
+        for item in receipt.items.select_related("dori"):
+            dori = Dorilar.objects.select_for_update().get(pk=item.dori_id)
+            dori.amount += item.amount
+            dori.save(update_fields=["amount"])
+
+        receipt.status = False
+        receipt.save(update_fields=["status"])
+        sale.delete()
+
+        messages.success(
+            request, f"{receipt.name} sotuv bekor qilindi va dorilar qaytarildi."
+        )
+        return redirect("pos:sale")
 
 
 class ReturnsView(TemplateView):
