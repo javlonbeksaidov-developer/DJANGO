@@ -1,10 +1,15 @@
 from django.urls import path
 
 from .views import (
+    delete_category,
     delete_product,
+    get_category,
+    get_category_list,
     get_product,
     get_product_list,
+    post_category,
     post_product,
+    update_category,
     update_product,
 )
 
@@ -14,4 +19,10 @@ urlpatterns = [
     path("post-product/", post_product, name="create"),
     path("delete-product/<int:product_id>/", delete_product, name="delete"),
     path("update-product/<int:product_id>/", update_product, name="update"),
+
+    path("get-category-list/", get_category_list, name="ctg_list"),
+    path("get-category/<int:category_id>/", get_category, name="get_ctg"),
+    path("post-category/", post_category, name="post_ctg"),
+    path("delete-category/<int:category_id>/", delete_category, name="delete_ctg"),
+    path("update-category/<int:product_id>/", update_category, name="update_ctg"),
 ]

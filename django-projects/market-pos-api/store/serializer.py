@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Product
+from .models import Category, Product
 
 
 class ProductSerializer(serializers.Serializer):
@@ -24,3 +24,9 @@ class ProductSerializer(serializers.Serializer):
         instance.save()
 
         return instance
+
+class CategorySerializer(serializers.Serializer):
+    name = serializers.CharField(max_length=255)
+
+    def create(self, validated_data):
+        return Category.objects.create(**validated_data)

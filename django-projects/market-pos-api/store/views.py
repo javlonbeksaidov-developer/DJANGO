@@ -1,8 +1,8 @@
 from django.http.response import JsonResponse
 from rest_framework.decorators import api_view
 
-from .models import Product
-from .serializer import ProductSerializer
+from .models import Category, Product
+from .serializer import CategorySerializer, ProductSerializer
 
 
 @api_view(["GET"])
@@ -76,5 +76,80 @@ def update_product(request, product_id):
                 "succsess": True,
                 "error": True,
                 "message": "The product you want to update is exist",
+            }
+        )
+
+
+@api_view(["GET"])
+def get_category_list(request):
+    category = Category.objects.all()
+    result = CategorySerializer(category, many=True)
+    return JsonResponse(data=result.data, safe=False)
+
+
+@api_view(["GET"])
+def get_category(request, category_id):
+    category = Category.objects.get(id=category_id)
+    result = CategorySerializer(category)
+    return JsonResponse(data=result.data)
+
+
+@api_view(["POST"])
+def post_category(request):
+    category_data = CategorySerializer(data=request.data)
+
+    if category_data.is_valid():
+        category_data.save()
+        return JsonResponse(
+            data={"succsess": True, "error": False, "message": "Category is created !"}
+        )
+    else:
+        return JsonResponse(
+            data={"succsess": True, "error": True, "message": category_data.errors}
+        )
+
+
+@api_view(["DELETE"])
+def delete_category(request, category_id):
+    try:
+        category = Category.objects.get(id=category_id)
+        category.delete()
+        return JsonResponse(
+            data={"succsess": True, "error": False, "message": "Category is deleted !"}
+        )
+    except Category.DoesNotExist:
+        return JsonResponse(
+            data={
+                "succsess": True,
+                "error": True,
+                "message": "The category you want to delete is exist",
+            }
+        )
+
+
+@api_view(["PUT", "PATCH"])
+def update_category(request, category_id):
+    try:
+        category = Category.objects.get(id=category_id)
+        update_category = CategorySerializer(
+            instance=category, data=request.data, partial=True
+        )
+
+        if update_category.is_valid():
+            update_category.save()
+            return JsonResponse(
+                data={
+                    "succsess": True,
+                    "error": False,
+                    "message": "Category is updated !",
+                }
+            )
+
+    except Category.DoesNotExist:
+        return JsonResponse(
+            data={
+                "succsess": True,
+                "error": True,
+                "message": "The category you want to update is exist",
             }
         )
