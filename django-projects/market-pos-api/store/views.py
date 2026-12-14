@@ -1,5 +1,13 @@
 from django.http.response import JsonResponse
 from rest_framework.decorators import api_view
+from rest_framework.generics import (
+    CreateAPIView,
+    DestroyAPIView,
+    ListAPIView,
+    RetrieveAPIView,
+    RetrieveUpdateDestroyAPIView,
+    UpdateAPIView,
+)
 
 from .models import Category, Product
 from .serializer import CategorySerializer, ProductSerializer
@@ -10,6 +18,36 @@ def get_product_list(request):
     products = Product.objects.all()
     result = ProductSerializer(products, many=True)
     return JsonResponse(data=result.data, safe=False)
+
+
+class ProductList(ListAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+
+class Uchtasibirda(RetrieveUpdateDestroyAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+
+class ProductCreate(CreateAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+
+class ProductUpdate(UpdateAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+
+class ProductDetail(RetrieveAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+
+class ProductDelete(DestroyAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
 
 
 @api_view(["GET"])
