@@ -44,15 +44,15 @@ Har bir loyiha alohida papkada saqlanadi va o‘zining funksional imkoniyatlari,
 | 6 | callie | Django framework'da templates va static filelar bilan ishlashni o'rganish uchun ochilgan loyiha | db.sqlite3 | 09.10.2026 |
 | 7 | kangaroo-home | Uy va kvartirani sotish va ijaraga berish bilan shug'ullanuvchi kompaniya ishini avtomatlashtiruvchi web ilovasi | PostgreSQL | 10.10.2026 |
 | 8 | elen | Django framework'da models bilan ishlashni o'rganish uchun ochilgan loyiha | db.sqlite3 | 14.10.2026 |
-| 9 | tasklane | Django framework'da login, logout, register bilan ishlashni o'rganish uchun ochilgan loyiha | db.sqlite3 | 20.10.2026 |
-| 10 | tutorial |-| db.sqlite3 | 06.11.2026 |
+| 9 | blok-1 |-| db.sqlite3 | 14.10.2026 |
+| 10 | tasklane | Django framework'da login, logout, register bilan ishlashni o'rganish uchun ochilgan loyiha | db.sqlite3 | 20.10.2026 |
 | 11 | quizlab |-| db.sqlite3 | 28.10.2026 |
-| 12 | pos |-| db.sqlite3 | 13.11.2026 |
-| 13 | market-pos |-| db.sqlite3 | 18.11.2026 |
-| 14 | market-pos-api |-| db.sqlite3 | 04.12.2026 |
-| 15 | login-email |-| db.sqlite3 | 27.11.2026 |
+| 12 | tutorial |-| db.sqlite3 | 06.11.2026 |
+| 13 | cookie |-| db.sqlite3 | 11.11.2026 |
+| 14 | pos |-| db.sqlite3 | 13.11.2026 |
+| 15 | market-pos |-| db.sqlite3 | 18.11.2026 |
 | 16 | email-smtp |-| db.sqlite3 | 26.11.2026 |
-| 17 | dorixona-pos |-| db.sqlite3 | 05.12.2026 |
+| 17 | login-email |-| db.sqlite3 | 27.11.2026 |
 | 18 | django-api |-| db.sqlite3 | 02.12.2026 |
-| 19 | cookie |-| db.sqlite3 | 11.11.2026 |
-| 20 | blok-1 |-| db.sqlite3 | 14.10.2026 |
+| 19 | market-pos-api |-| db.sqlite3 | 04.12.2026 |
+| 20 | dorixona-pos |-| db.sqlite3 | 05.12.2026 |
