@@ -49,8 +49,8 @@ Har bir loyiha alohida papkada saqlanadi va o‘zining funksional imkoniyatlari,
 | 11 | quizlab | Quiz uchun web shaifa. forms | db.sqlite3 | 28.10.2026 |
 | 12 | tutorial | forms.Form | db.sqlite3 | 06.11.2026 |
 | 13 | cookie | Cookie fayllari bilan ishlashni o'rganish. | db.sqlite3 | 11.11.2026 |
-| 14 | pos |-| db.sqlite3 | 13.11.2026 |
-| 15 | market-pos |-| db.sqlite3 | 18.11.2026 |
+| 14 | pos | Sotuv | db.sqlite3 | 13.11.2026 |
+| 15 | market-pos | Do'kon sotuv | db.sqlite3 | 18.11.2026 |
 | 16 | email-smtp |-| db.sqlite3 | 26.11.2026 |
 | 17 | login-email |-| db.sqlite3 | 27.11.2026 |
 | 18 | django-api |-| db.sqlite3 | 02.12.2026 |
