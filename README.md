@@ -54,5 +54,5 @@ Har bir loyiha alohida papkada saqlanadi va o‘zining funksional imkoniyatlari,
 | 16 | email-smtp | SMTP (Simple Mail Transfer Protokol) email bilan ishlash. | db.sqlite3 | 26.11.2026 |
 | 17 | login-email | login va email | db.sqlite3 | 27.11.2026 |
 | 18 | django-api | Django orqali api chiqarish | db.sqlite3 | 02.12.2026 |
-| 19 | market-pos-api |-| db.sqlite3 | 04.12.2026 |
+| 19 | market-pos-api | Rest API ga kirish | db.sqlite3 | 04.12.2026 |
 | 20 | dorixona-pos |-| db.sqlite3 | 05.12.2026 |
