@@ -56,4 +56,4 @@ Har bir loyiha alohida papkada saqlanadi va o‘zining funksional imkoniyatlari,
 | 18 | django-api | Django orqali api chiqarish | db.sqlite3 | 02.12.2026 |
 | 19 | market-pos-api | Rest API ga kirish | db.sqlite3 | 04.12.2026 |
 | 20 | dorixona-pos | Dorixona uchun Sotuv web ilovasi | db.sqlite3 | 05.12.2026 |
-| 21 | tasklane-api | Django Rest Frameworkda serializer, generic View, API o'rganish | db.sqlite3 | 05.12.2026 |
+| 21 | tasklane-api | Django Rest Frameworkda serializer, generic View, API o'rganish | db.sqlite3 | 16.12.2026 |
