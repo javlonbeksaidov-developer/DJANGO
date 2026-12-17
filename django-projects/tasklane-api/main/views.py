@@ -20,8 +20,8 @@ class TaskView(ListCreateAPIView):
     queryset = Task.objects.all()
     serializer_class = TaskSerailizer
     filter_backends = [DjangoFilterBackend, SearchFilter]  # noqa: RUF012
-    filter_fields = []
-    search_fields = []
+    filter_fields = ["title", "status", "category"]  # noqa: RUF012
+    search_fields = ["title"]  # noqa: RUF012
 
 
 class TaskActionView(RetrieveUpdateDestroyAPIView):
