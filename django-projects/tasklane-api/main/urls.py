@@ -1,19 +1,30 @@
 from django.urls import path
 
 from .views import (
-    CategoryActionView,
-    CategoryView,
-    TaskActionView,
+    CategoryCreateView,
+    CategoryDeleteView,
+    CategoryDetailView,
+    CategoryListView,
+    CategoryUpdateView,
     TaskCreateView,
+    TaskDeleteView,
+    TaskDetailView,
     TaskListView,
+    TaskUpdateView,
 )
 
 app_name = "main"
 
+
 urlpatterns = [
-    path("category/", CategoryView.as_view(), name="ctg-list-create"),
-    path("category/action/<int:pk>/", CategoryActionView.as_view(), name="ctg-actions"),
-    path("tasks/", TaskListView.as_view(), name="task-list"),
-    path("task-create/", TaskCreateView.as_view(), name="task-create"),
-    path("task/action/<int:pk>/", TaskActionView.as_view(), name="task-actions"),
+    path("category/create", CategoryCreateView.as_view(), name="ctg-create"),
+    path("category/list", CategoryListView.as_view(), name="ctg-list"),
+    path("category/detail/<int:pk>", CategoryDetailView.as_view, name="ctg-detail"),
+    path("category/update/<int:pk>", CategoryUpdateView.as_view(), name="ctg-update"),
+    path("category/delete/<int:pk>", CategoryDeleteView.as_view(), name="ctg-delete"),
+    path("task/create", TaskCreateView.as_view(), name="task-create"),
+    path("task/list", TaskListView.as_view(), name="task-list"),
+    path("task/detail/<int:pk>", TaskDetailView.as_view, name="task-detail"),
+    path("task/update/<int:pk>", TaskUpdateView.as_view(), name="task-update"),
+    path("task/delete/<int:pk>", TaskDeleteView.as_view(), name="task-delete"),
 ]

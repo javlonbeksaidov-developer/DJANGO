@@ -1,46 +1,86 @@
-from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.filters import SearchFilter
+from django_filters.rest_framework import DjangoFilterBackend  # noqa: F401
+from rest_framework.filters import SearchFilter  # noqa: F401
 from rest_framework.generics import (
     CreateAPIView,
+    DestroyAPIView,
     ListAPIView,
-    ListCreateAPIView,
-    RetrieveUpdateDestroyAPIView,
+    RetrieveAPIView,
+    UpdateAPIView,
 )
-from rest_framework.permissions import BasePermission, IsAdminUser
 
 from .models import Category, Task
+from .permissions import (
+    IsAuthenticated,
+    IsSuperAdminOrCashier,
+    IsSuperUser,
+)
 from .serializer import CategorySerializer, TaskSerailizer
 
 
-class IsSuperUser(BasePermission):
-    def has_permission(self, request, view):
-        return bool(request.user and request.user.is_superuser)
-
-
-class CategoryView(ListCreateAPIView):
+class CategoryCreateView(CreateAPIView):
+    permission_classes = (IsSuperAdminOrCashier,)
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
 
 
-class CategoryActionView(RetrieveUpdateDestroyAPIView):
+class CategoryListView(ListAPIView):
+    # permission_classes = [IsAuthenticated]
+    permission_classes = (IsAuthenticated,)
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
 
 
-class TaskListView(ListAPIView):
-    queryset = Task.objects.all()
-    serializer_class = TaskSerailizer
-    filter_backends = [DjangoFilterBackend, SearchFilter]  # noqa: RUF012
-    filter_fields = ["title", "status", "category"]  # noqa: RUF012
-    search_fields = ["title"]  # noqa: RUF012
+class CategoryDetailView(RetrieveAPIView):
+    permission_classes = (IsAuthenticated,)
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+
+class CategoryUpdateView(UpdateAPIView):
+    permission_classes = (IsSuperAdminOrCashier,)
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+
+class CategoryDeleteView(DestroyAPIView):
+    permission_classes = (IsSuperUser,)
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+
+# class TaskListView(ListAPIView):
+#     queryset = Task.objects.all()
+#     serializer_class = TaskSerailizer
+#     filter_backends = [DjangoFilterBackend, SearchFilter]
+#     filter_fields = ["title", "status", "category"]
+#     search_fields = ["title"]
 
 
 class TaskCreateView(CreateAPIView):
-    permission_classes = [IsAdminUser]  # noqa: RUF012
+    permission_classes = (IsSuperAdminOrCashier,)
     queryset = Task.objects.all()
     serializer_class = TaskSerailizer
 
 
-class TaskActionView(RetrieveUpdateDestroyAPIView):
+class TaskListView(ListAPIView):
+    permission_classes = (IsAuthenticated,)
+    queryset = Task.objects.all()
+    serializer_class = TaskSerailizer
+
+
+class TaskDetailView(RetrieveAPIView):
+    permission_classes = (IsAuthenticated,)
+    queryset = Task.objects.all()
+    serializer_class = TaskSerailizer
+
+
+class TaskUpdateView(UpdateAPIView):
+    permission_classes = (IsSuperAdminOrCashier,)
+    queryset = Task.objects.all()
+    serializer_class = TaskSerailizer
+
+
+class TaskDeleteView(DestroyAPIView):
+    permission_classes = (IsSuperUser,)
     queryset = Task.objects.all()
     serializer_class = TaskSerailizer
